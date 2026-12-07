@@ -1,13 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1220"><title>Find My Wedding Photos — AlbumStudio PRO</title>
 <style>
-:root{color-scheme:dark;--bg:#0c1220;--panel:#151f2e;--line:#2d3e55;--muted:#9aaec5;--cyan:#22d3ee;--green:#10b981}*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#142d46,#0b1220 50%,#090e18);color:#eef7ff;font-family:system-ui,Segoe UI,Arial,sans-serif}.wrap{width:min(680px,100%);margin:0 auto;padding:22px 15px 42px}.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}.mark{height:42px;width:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#0e7490,#4338ca);font-size:24px}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px}.card{background:#111b2aee;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 16px 45px #0005;margin-bottom:13px}.card h1{margin:0 0 8px;font-size:21px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.btn{width:100%;border:0;border-radius:9px;padding:13px 15px;background:linear-gradient(100deg,#0891b2,#2563eb);color:#fff;font-weight:800;font-size:14px;cursor:pointer}.btn:disabled{opacity:.45}.file{display:block;width:100%;margin:15px 0;color:#cbd5e1;font-size:12px}.status{background:#0a1422;border:1px solid #304158;border-radius:9px;margin-top:12px;padding:11px;color:#b8c8dc;font-size:12px;line-height:1.5;white-space:pre-wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{background:#0a1422;border:1px solid #304158;border-radius:9px;padding:7px;min-width:0}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#182436}.photo a{display:block;text-decoration:none;color:#a5f3fc;text-align:center;font-size:11px;font-weight:700;padding:7px 2px}.tag{display:inline-block;border:1px solid #17634f;color:#6ee7b7;background:#063b32;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:800;margin-bottom:10px}.consent{font-size:10px;color:#a9b9cc;line-height:1.55;margin:12px 0}.smallprint{font-size:10px;color:#70869d;text-align:center;margin-top:20px}@media(min-width:580px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-.camera-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.camera-actions .btn{font-size:13px;padding:12px 8px}.btn.secondary{background:#26374d;border:1px solid #405674}.camera-panel{border:1px solid #35506c;background:#081321;border-radius:12px;padding:10px;margin:12px 0}.camera-panel video{display:block;width:100%;max-height:420px;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:8px;transform:scaleX(-1)}.camera-controls{margin-bottom:2px}.selfie-chosen{padding:8px 10px;border:1px solid #2d4059;border-radius:8px;background:#0a1422;margin:10px 0}.hidden{display:none!important}
+:root{color-scheme:dark;--ink:#fff8f4;--muted:#f2dbe5;--pink:#ff4f91;--gold:#ffd77d;--violet:#8062ff;--glass:#180f2ddd;--line:#ffffff2b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 5%,#6e236f 0,transparent 38%),radial-gradient(ellipse at 95% 20%,#123c69 0,transparent 36%),linear-gradient(145deg,#160e2d,#241038 52%,#0c1830);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(820px,100%);margin:0 auto;padding:18px 14px 42px}.brand{display:flex;align-items:center;gap:10px;margin:0 2px 14px}.brand-logo{width:45px;height:45px;object-fit:contain;background:#fff;border-radius:13px;padding:4px;box-shadow:0 5px 24px #0006}.brand-copy strong{font-size:16px;letter-spacing:.2px}.brand-copy small{display:block;color:#d9c4e6;font-size:10px}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff3b;border-radius:24px;padding:22px 20px 20px;margin-bottom:14px;background:linear-gradient(120deg,#8d245eeb 0%,#522b8eeF 48%,#143f70ed 100%);box-shadow:0 18px 50px #0006;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffe2a65c;border-radius:50%;width:260px;height:260px;z-index:-1}.hero:before{right:-85px;top:-130px}.hero:after{left:-150px;bottom:-210px;width:320px;height:320px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.hero-kicker{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:30px;background:#230e3a66;border:1px solid #ffffff4a;color:#ffe6ae;font-size:9px;font-weight:900;letter-spacing:1.1px}.hero-stamp{font-size:10px;color:#ffe4b3;font-weight:800;letter-spacing:.6px}
+.hero-main{display:grid;grid-template-columns:1fr 180px;align-items:center;gap:10px;margin-top:12px}.hero h1{font-size:clamp(24px,5vw,36px);line-height:1.08;margin:0 0 9px;text-shadow:0 3px 16px #180a38aa;overflow-wrap:anywhere}.hero p{margin:0;color:#fbe8f0;font-size:12px;line-height:1.55;max-width:460px}.hero-note{margin-top:13px;display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;color:#3a1b42;background:linear-gradient(90deg,#ffe3a0,#ffc5d6);padding:7px 11px;border-radius:30px;box-shadow:0 4px 16px #1a0b3566}
+.couple-art{width:100%;max-width:180px;justify-self:end;filter:drop-shadow(0 9px 18px #18072e80)}.ornament{font-size:18px;color:#ffe3aa;letter-spacing:7px;margin-top:11px;opacity:.9}
+.card{background:linear-gradient(150deg,#1a1834f2,#111c32f2);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 16px 44px #0005;margin-bottom:14px;backdrop-filter:blur(12px)}.card h2{font-size:17px;margin:0 0 8px}.muted{color:#c9c2dd;font-size:12px;line-height:1.6}.section-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}.section-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#ff5596,#865fff);font-size:17px;box-shadow:0 5px 15px #0004}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 14px;background:linear-gradient(100deg,#ff4f92,#875cff 58%,#277be8);color:#fff;font-weight:850;font-size:13px;cursor:pointer;box-shadow:0 7px 20px #03081a55;transition:transform .15s,filter .15s}.btn:active{transform:scale(.985)}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.btn.secondary{background:linear-gradient(100deg,#263b63,#344c76);border:1px solid #8294bd55}.camera-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.camera-actions .btn{font-size:12px;padding:12px 8px}.camera-panel{border:1px solid #8f80bd88;background:#0a1020;border-radius:15px;padding:10px;margin:12px 0}.camera-panel video{display:block;width:100%;max-height:420px;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:10px;transform:scaleX(-1)}.camera-controls{margin-bottom:2px}.selfie-chosen{padding:9px 11px;border:1px solid #65558d;border-radius:10px;background:#140f28;margin:10px 0;color:#f7dfec}.file{display:block;width:100%;margin:15px 0;color:#cbd5e1;font-size:12px}.hidden{display:none!important}
+.status{background:#0c1225;border:1px solid #5c4f84;border-radius:11px;margin-top:12px;padding:12px;color:#e6dcf4;font-size:11px;line-height:1.55;white-space:pre-wrap}.consent{font-size:10px;color:#c9bfd9;line-height:1.55;margin:12px 0 0}.tag{display:inline-block;border:1px solid #45d9c088;color:#aaffdf;background:#063d3b88;border-radius:30px;padding:5px 10px;font-size:9px;font-weight:900;letter-spacing:.8px;margin-bottom:10px}
+.results-heading{display:flex;align-items:center;gap:9px;margin-bottom:4px}.results-heading .section-icon{background:linear-gradient(135deg,#1cc8b7,#2583e7)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}.photo{background:linear-gradient(145deg,#251c42,#101a2e);border:1px solid #ffffff2c;border-radius:14px;padding:7px;min-width:0;overflow:hidden;box-shadow:0 8px 22px #0003}.photo-visual{position:relative;overflow:hidden;border-radius:9px;background:#101a2e}.photo img.photo-image{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.photo-watermark{position:absolute;right:7px;bottom:7px;width:76px;height:42px;object-fit:contain;padding:4px;background:#fffdf0e8;border:1px solid #f7d58c;border-radius:8px;box-shadow:0 2px 10px #0007}.photo a{display:block;text-decoration:none;color:#ffe1a3;text-align:center;font-size:10px;font-weight:800;padding:8px 2px 3px}.download-btn{margin-top:3px;padding:10px 8px;font-size:10px;border-radius:9px;background:linear-gradient(100deg,#078f79,#13a5a5)}.result-count{display:inline-flex;padding:6px 10px;border:1px solid #25d8b466;background:#063e3b;color:#aaffdf;border-radius:30px;font-size:10px;font-weight:850}
+.smallprint{font-size:10px;color:#aa9dbf;text-align:center;margin-top:18px}.hidden{display:none!important}
+@media(max-width:420px){.wrap{padding:13px 11px 32px}.hero{padding:18px 15px;border-radius:19px}.hero-main{grid-template-columns:1fr 112px}.couple-art{max-width:112px}.hero h1{font-size:25px}.card{padding:15px;border-radius:17px}.grid{gap:8px}.photo-watermark{width:62px;height:35px}.camera-actions{gap:7px}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script></head><body><main class="wrap">
-<div class="brand"><div class="mark">◎</div><div><strong>AlbumStudio PRO</strong><small>AI Face Match Photo Search</small></div></div>
-<section class="card" id="searchCard"><span class="tag">AI PHOTO SEARCH</span><h1 id="albumTitle">Find Your Wedding Photos</h1><p class="muted">Take a selfie with your phone camera or choose one from your gallery. AI will find photos in the album that may match your face.</p>
+<div class="brand"><img class="brand-logo" id="studioBrandLogo" alt="Studio logo"><div class="brand-copy"><strong>AlbumStudio PRO</strong><small>Studio Wedding Photo Gallery</small></div></div>
+<section class="hero" aria-label="Wedding gallery banner">
+ <div class="hero-top"><span class="hero-kicker">✦ WEDDING MEMORIES ✦</span><span class="hero-stamp">A DAY TO REMEMBER</span></div>
+ <div class="hero-main"><div><h1 id="heroAlbumTitle">Wedding Memories</h1><p>Every beautiful moment, together in one place. Find your photographs with a quick selfie and save your favourite memories.</p><div class="hero-note">♥ &nbsp; Bride &amp; Groom Wedding Gallery</div></div>
+ <svg class="couple-art" viewBox="0 0 220 230" role="img" aria-label="Decorative bride and groom illustration">
+  <defs><linearGradient id="goldFill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0c1"/><stop offset="1" stop-color="#e8a94c"/></linearGradient><linearGradient id="dressFill" x1="0" x2="1"><stop stop-color="#fff6e9"/><stop offset="1" stop-color="#f7bad0"/></linearGradient></defs>
+  <circle cx="110" cy="104" r="96" fill="#fff1d0" opacity=".12" stroke="#ffe8b3" stroke-opacity=".7" stroke-width="1.5"/>
+  <path d="M47 205 Q56 159 79 140 L93 126 L106 146 L119 205Z" fill="#173b65" stroke="url(#goldFill)" stroke-width="2"/>
+  <path d="M119 205 Q123 159 146 137 Q161 143 175 164 L190 205Z" fill="url(#dressFill)" stroke="url(#goldFill)" stroke-width="2"/>
+  <path d="M77 65 Q80 37 105 39 Q128 41 128 68 L124 103 Q117 124 99 121 Q81 116 77 91Z" fill="#a96745"/>
+  <path d="M75 68 Q72 27 109 27 Q138 30 136 67 L128 62 Q117 48 100 51 Q88 53 79 72Z" fill="#181329"/>
+  <path d="M142 71 Q145 42 170 42 Q194 45 194 75 L189 108 Q183 127 166 126 Q148 120 143 99Z" fill="#d99b74"/>
+  <path d="M138 70 Q139 32 171 31 Q203 35 200 76 L190 69 Q177 49 151 61Z" fill="#22182e"/>
+  <path d="M138 69 Q128 95 137 132 L156 146 L173 130 Q190 103 190 73 Q176 50 157 57Z" fill="#fff0e4" opacity=".92"/>
+  <path d="M140 123 Q162 145 188 124 L213 207 L117 207Z" fill="url(#dressFill)" stroke="url(#goldFill)" stroke-width="2"/>
+  <path d="M91 123 L107 139 L122 121 L132 151 L111 176 L83 151Z" fill="#f4c4ce" stroke="#f7dca8" stroke-width="2"/>
+  <path d="M77 71 Q72 112 91 143 M126 69 Q138 99 124 137" fill="none" stroke="#f2c36c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M55 47 Q110 2 166 35" fill="none" stroke="#ffe7a7" stroke-width="2" stroke-dasharray="3 7"/>
+  <path d="M104 13 C94 1 80 17 104 34 C128 17 114 1 104 13Z" fill="#ffb4cf" stroke="#ffe4ae" stroke-width="1.5"/>
+  <g fill="#ffe3a3"><circle cx="36" cy="104" r="3"/><circle cx="191" cy="22" r="3"/><circle cx="202" cy="143" r="2.5"/><circle cx="27" cy="177" r="2.5"/></g>
+ </svg></div><div class="ornament">✧ ───── ♡ ───── ✧</div>
+</section>
+<section class="card" id="searchCard"><span class="tag">AI SELFIE PHOTO SEARCH</span><div class="section-head"><div class="section-icon">📸</div><div><h2>Find Your Wedding Photos</h2><div class="muted">Take a selfie or choose a photo from your phone.</div></div></div>
 <div class="camera-actions">
  <button class="btn" type="button" id="openCameraBtn">📷 Take Selfie</button>
  <button class="btn secondary" type="button" id="galleryBtn">🖼 Choose from Gallery</button>
@@ -26,8 +59,8 @@
 <div id="selfieChosen" class="selfie-chosen muted">No selfie selected yet.</div>
 <button class="btn" id="findBtn" disabled>Find My Photos</button>
 <p class="consent">Your selfie is processed on this device. Only a face descriptor is sent to the server for matching; your selfie image is never uploaded or saved. Use a clear, front-facing selfie in good lighting, with only one person in the frame. Your selfie stays on this device.</p><div id="status" class="status">Loading album and AI model...</div></section>
-<section id="resultsCard" class="card" style="display:none"><h2 style="font-size:17px;margin:0 0 10px">Photos That May Match You</h2><p id="resultMeta" class="muted"></p><div id="results" class="grid"></div></section>
-<div class="smallprint">AI Face Match results are predictions. Review each photo to confirm the match.</div>
+<section id="resultsCard" class="card" style="display:none"><div class="results-heading"><div class="section-icon">💖</div><div><h2>Photos That May Match You</h2><div id="resultMeta" class="muted"></div></div></div><div id="results" class="grid"></div></section>
+<div class="smallprint">Made with ♥ by AlbumStudio PRO · AI matches are suggestions; please review your photos.</div>
 </main>
 <script>
 (() => {
@@ -35,7 +68,7 @@
  const API='https://addguru.xyz/albumstudio/face-match-api.php';
  const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
  const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
- const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null;
+ const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='';
  function say(t){$('status').textContent=t;}
  async function api(url,options={}){
   const r=await fetch(url,{cache:'no-store',...options});let d;
@@ -128,11 +161,51 @@
  $('nativeCameraBtn').addEventListener('click',()=>$('cameraFallback').click());
  $('selfie').addEventListener('change',()=>{const file=$('selfie').files&&$('selfie').files[0];if(file){selectedSelfie=file;setSelectedSelfie(file,'Gallery photo');}});
  $('cameraFallback').addEventListener('change',()=>{const file=$('cameraFallback').files&&$('cameraFallback').files[0];if(file){$('selfie').value='';setSelectedSelfie(file,'Phone camera photo');stopCamera();}});
- window.addEventListener('pagehide',stopCamera);
+ window.addEventListener('pagehide',()=>{stopCamera();if(studioLogo){try{studioLogo.close();}catch(_){}}if(studioLogoUrl)URL.revokeObjectURL(studioLogoUrl);});
+
+ async function loadStudioBranding(){
+  const brand=$('studioBrandLogo');
+  if(info&&info.has_logo===false){brand.classList.add('hidden');return;}
+  const logoUrl=info&&info.logo_url?new URL(info.logo_url,API).href:(API+'?action=logo&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key));
+  try{
+   const response=await fetch(logoUrl,{mode:'cors',cache:'no-store'});
+   if(!response.ok)throw new Error('Studio logo unavailable');
+   const blob=await response.blob();if(!blob.type.startsWith('image/'))throw new Error('Not an image');
+   studioLogo=await createImageBitmap(blob);studioLogoUrl=URL.createObjectURL(blob);brand.src=studioLogoUrl;brand.classList.remove('hidden');
+  }catch(_){brand.classList.add('hidden');}
+ }
+ function safeFileName(value){return String(value||'Wedding_Photo').split('/').pop().replace(/\.[^.]+$/,'').replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'Wedding_Photo';}
+ async function downloadBrandedPhoto(item,button){
+  const old=button.textContent;button.disabled=true;button.textContent='Preparing branded photo...';
+  try{
+   const photoUrl=API+'?action=photo&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&file='+encodeURIComponent(item.file);
+   const response=await fetch(photoUrl,{cache:'no-store'});if(!response.ok)throw new Error('Photo download failed (HTTP '+response.status+').');
+   const blob=await response.blob();if(!blob.type.startsWith('image/'))throw new Error('Server did not return an image.');
+   const source=await createImageBitmap(blob);const maxSide=4200,scale=Math.min(1,maxSide/Math.max(source.width,source.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));
+   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Could not prepare the branded photo.');
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,canvas.width,canvas.height);
+   if(studioLogo){
+    const pad=Math.round(canvas.width*.022),logoW=Math.min(Math.round(canvas.width*.24),Math.round(canvas.width*.24));
+    const logoH=logoW*(studioLogo.height/studioLogo.width),badgePad=Math.max(12,Math.round(canvas.width*.012));
+    const badgeW=logoW+badgePad*2,badgeH=logoH+badgePad*2,x=canvas.width-pad-badgeW,y=canvas.height-pad-badgeH;
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=Math.max(8,canvas.width*.006);ctx.fillStyle='rgba(255,255,255,.91)';
+    const radius=Math.max(10,canvas.width*.012);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+badgeW,y,x+badgeW,y+badgeH,radius);ctx.arcTo(x+badgeW,y+badgeH,x,y+badgeH,radius);ctx.arcTo(x,y+badgeH,x,y,radius);ctx.arcTo(x,y,x+badgeW,y,radius);ctx.closePath();ctx.fill();ctx.restore();
+    ctx.drawImage(studioLogo,x+badgePad,y+badgePad,logoW,logoH);
+   }
+   const brandedBlob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not encode the branded photo.')),'image/jpeg',.94));
+   const outUrl=URL.createObjectURL(brandedBlob),a=document.createElement('a');a.href=outUrl;a.download=safeFileName(item.file)+'_AlbumStudio.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(outUrl),5000);
+   source.close();canvas.width=1;canvas.height=1;button.textContent='✓ Downloaded with Studio Logo';
+  }catch(error){alert('Could not create the logo-branded download: '+error.message+'\nPlease check that the photo and logo API allow secure cross-origin access.');button.textContent=old;}
+  finally{button.disabled=false;}
+ }
+
  async function load(){try{
   if(!/^[a-f0-9]{24}$/.test(id)||!/^([a-f0-9]{64})$/.test(key))throw new Error('This QR link is invalid. Scan a new QR code.');
   info=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key));
   $('albumTitle').textContent=info.title||'Find Your Wedding Photos';
+  $('heroAlbumTitle').textContent=info.title||'Wedding Memories';
+  await loadStudioBranding();
   say('Loading the AI Face Model. This may take a moment the first time.');
   if(!window.faceapi)throw new Error('The Face AI library could not be loaded. Check your internet connection.');
   await Promise.all([faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL)]);
@@ -179,11 +252,15 @@
     $('resultMeta').textContent=`${matchedPhotos.length} potential matches found.`;
     matchedPhotos.forEach(item=>{
      const card=document.createElement('div');card.className='photo';
-     const img=document.createElement('img');img.loading='lazy';img.alt='Matched wedding photo';
+     const visual=document.createElement('div');visual.className='photo-visual';
+     const img=document.createElement('img');img.className='photo-image';img.loading='lazy';img.alt='Matched wedding photo';
      img.src=API+'?action=photo&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&file='+encodeURIComponent(item.file);
      img.onerror=()=>{img.alt='Photo preview could not be loaded';img.style.opacity='.35';};
-     const a=document.createElement('a');a.href=img.src;a.target='_blank';a.rel='noopener';a.textContent='Open / Save Photo';
-     card.append(img,a);host.append(card);
+     visual.append(img);
+     if(studioLogoUrl){const watermark=document.createElement('img');watermark.className='photo-watermark';watermark.src=studioLogoUrl;watermark.alt='Studio logo';visual.append(watermark);}
+     const open=document.createElement('a');open.href=img.src;open.target='_blank';open.rel='noopener';open.textContent='View Original Photo';
+     const download=document.createElement('button');download.type='button';download.className='btn download-btn';download.textContent=studioLogo?'⬇ Download with Studio Logo':'⬇ Download Photo';download.addEventListener('click',()=>downloadBrandedPhoto(item,download));
+     card.append(visual,open,download);host.append(card);
     });
    }
    $('resultsCard').style.display='block';
