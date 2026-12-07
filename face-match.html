@@ -24,6 +24,7 @@
 @media(max-width:420px){.wrap{padding:13px 11px 32px}.hero{padding:18px 15px;border-radius:19px}.hero-main{grid-template-columns:1fr 112px}.couple-art{max-width:112px}.hero h1{font-size:25px}.card{padding:15px;border-radius:17px}.grid{gap:8px}.photo-watermark{width:62px;height:35px}.camera-actions{gap:7px}}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
 </head><body><main class="wrap">
 <div class="brand"><div class="brand-mark"><span id="brandFallback">AS</span><img class="brand-logo hidden" id="studioBrandLogo" alt="Studio logo"></div><div class="brand-copy"><strong>AlbumStudio PRO</strong><small>Studio Wedding Photo Gallery</small></div></div>
 <section class="hero" aria-label="Wedding gallery banner">
@@ -76,144 +77,65 @@
 (() => {
  'use strict';
  const API='https://addguru.xyz/albumstudio/face-match-api.php';
- // Admin and Customer now use the same exact pinned FaceAPI version (1.7.15).
- // The PHP endpoint caches assets on the hosting server; phones do not fetch CDNs.
- // Use a single query parameter for model assets. This is robust against URL
- // encoders that mistakenly turn query separators (&) into %26.
- function modelEndpoint(relative){return API+'?model_asset='+encodeURIComponent(relative);}
- const FACE_API_URL=modelEndpoint('dist/face-api.js');
- const MODEL_BASE=modelEndpoint('model');
- const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
+   // Restore the original, known working FaceAPI 1.7.15 loading path used by the Studio Admin.
+  // Load the FaceAPI library directly, matching the Studio Admin setup.
+  const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
+const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
  const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='';
- const loadedModels={ssd:false,landmarks:false,recognition:false};
- let libraryLoadPromise=null,pageLoadPromise=null;
- function say(t){$('status').textContent=t;}
- function selectedFile(){return selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0])||null;}
- function syncFindButton(){
-  const button=$('findBtn');if(!button)return;
-  const hasFile=!!selectedFile();
-  button.disabled=!(ready&&hasFile&&!searchBusy);
-  button.textContent=searchBusy?'Searching your photos...':(!ready?'Preparing AI Search...':'Find My Photos');
- }
- function showSearchProgress(title,detail,done=false){
-  const panel=$('searchProgress');if(!panel)return;
-  $('searchProgressTitle').textContent=title||'Please wait';
-  $('searchProgressDetail').textContent=detail||'';
-  panel.classList.remove('hidden');panel.classList.toggle('done',!!done);
- }
- function hideSearchProgress(){const panel=$('searchProgress');if(panel){panel.classList.add('hidden');panel.classList.remove('done');}}
- function withTimeout(promise,ms,message){
-  let timer;const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);});
-  return Promise.race([promise,timeout]).finally(()=>clearTimeout(timer));
- }
- async function fetchTimed(url,options={},timeoutMs=12000){
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
-  try{
-   const response=await fetch(url,{cache:'no-store',...options,signal:controller.signal});
-   return response;
-  }catch(error){
-   if(error&&error.name==='AbortError')throw new Error('The server did not respond within '+Math.round(timeoutMs/1000)+' seconds. Please check the network and try again.');
-   throw error;
-  }finally{clearTimeout(timer);}
- }
- async function loadFaceApiLibrary(){
-  if(window.faceapi&&window.faceapi.nets)return;
-  if(libraryLoadPromise)return libraryLoadPromise;
-  libraryLoadPromise=(async()=>{
-   showSearchProgress('Preparing AlbumStudio AI','Loading the Face Match engine from your own website server.');
-   // Preflight the API endpoint so PHP's real error is shown instead of a silent script error.
-   const response=await fetchTimed(FACE_API_URL,{cache:'force-cache'},120000);
-   if(!response.ok){let detail='Your hosting server returned HTTP '+response.status+' for the Face Match engine.';try{const data=await response.clone().json();if(data&&data.error)detail=data.error;}catch(_){}throw new Error(detail);}
-   const jsBytes=await response.arrayBuffer();
-   if(jsBytes.byteLength<300000)throw new Error('The Face Match engine file is incomplete. Check the server model cache and retry.');
-   await withTimeout(new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src=FACE_API_URL;script.async=true;
-    script.onload=()=>window.faceapi&&window.faceapi.nets?resolve():reject(new Error('The AI engine file arrived, but FaceAPI did not start.'));
-    script.onerror=()=>reject(new Error('The browser could not execute the Face Match engine from your website server. Check the website Content-Security-Policy.'));
-    document.head.appendChild(script);
-   }),30000,'The downloaded Face Match engine could not start within 30 seconds.');
-   if(!window.faceapi||!window.faceapi.nets)throw new Error('FaceAPI is unavailable after loading the engine file.');
-  })();
-  try{return await libraryLoadPromise;}catch(error){libraryLoadPromise=null;throw error;}
- }
- async function initialiseTensorBackend(){
-  const tf=window.faceapi&&window.faceapi.tf;
-  if(!tf||typeof tf.setBackend!=='function')throw new Error('The TensorFlow engine is missing from FaceAPI 1.7.15.');
-  const errors=[];
-  for(const backend of ['webgl','cpu']){
+   let libraryLoadPromise=null,pageLoadPromise=null;
+  function say(t){$('status').textContent=t;}
+  function selectedFile(){return selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0])||null;}
+  function syncFindButton(){
+   const button=$('findBtn');if(!button)return;
+   const hasFile=!!selectedFile();
+   button.disabled=!(ready&&hasFile&&!searchBusy);
+   button.textContent=searchBusy?'Searching your photos...':(!ready?'Preparing AI Search...':'Find My Photos');
+  }
+  function showSearchProgress(title,detail,done=false){
+   const panel=$('searchProgress');if(!panel)return;
+   $('searchProgressTitle').textContent=title||'Please wait';
+   $('searchProgressDetail').textContent=detail||'';
+   panel.classList.remove('hidden');panel.classList.toggle('done',!!done);
+  }
+  function hideSearchProgress(){const panel=$('searchProgress');if(panel){panel.classList.add('hidden');panel.classList.remove('done');}}
+  function withTimeout(promise,ms,message){
+   let timer;
+   return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]).finally(()=>clearTimeout(timer));
+  }
+  async function fetchTimed(url,options={},timeoutMs=15000){
+   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
    try{
-    showSearchProgress('Starting phone AI engine',backend==='webgl'?'Trying phone graphics acceleration...':'Switching to the safe CPU compatibility engine...');
-    await withTimeout(tf.setBackend(backend),12000,'The '+backend+' processor did not start.');
-    await withTimeout(tf.ready(),15000,'TensorFlow did not finish starting.');
-    const active=typeof tf.getBackend==='function'?tf.getBackend():backend;
-    if(active===backend||active)return active;
-   }catch(error){errors.push(backend+': '+(error&&error.message?error.message:String(error)));}
+    return await fetch(url,{cache:'no-store',...options,signal:controller.signal});
+   }catch(error){
+    if(error&&error.name==='AbortError')throw new Error('The server did not respond within '+Math.round(timeoutMs/1000)+' seconds. Please check the network and try again.');
+    throw error;
+   }finally{clearTimeout(timer);}
   }
-  throw new Error('This phone could not start TensorFlow. '+errors.join(' | '));
- }
- function modelAssetUrl(relative){return modelEndpoint(relative);}
- async function fetchModelAsset(relative,timeoutMs=150000){
-  const response=await fetchTimed(modelAssetUrl(relative),{cache:'force-cache'},timeoutMs);
-  if(!response.ok){
-   let message='Model asset '+relative+' returned HTTP '+response.status+'.';
-   try{const data=await response.clone().json();if(data&&data.error)message=data.error;}catch(_){}
-   throw new Error(message);
+  async function loadFaceModels(){
+   if(!window.faceapi||!faceapi.nets)throw new Error('The Face Match AI library did not load from jsDelivr. Check the phone internet connection or allow cdn.jsdelivr.net.');
+   if(libraryLoadPromise)return libraryLoadPromise;
+   libraryLoadPromise=(async()=>{
+    const jobs=[
+     {label:'face detector',net:faceapi.nets.ssdMobilenetv1},
+     {label:'face landmark model',net:faceapi.nets.faceLandmark68Net},
+     {label:'face recognition model',net:faceapi.nets.faceRecognitionNet}
+    ];
+    for(let i=0;i<jobs.length;i++){
+     const job=jobs[i];
+     showSearchProgress('Loading AI model '+(i+1)+' of 3', 'Downloading '+job.label+' from the same model directory used by the Studio Admin.');
+     if(job.net.isLoaded){continue;}
+     say('Loading '+job.label+' ('+(i+1)+'/3)...');
+     await withTimeout(job.net.loadFromUri(MODEL),90000,job.label+' did not load within 90 seconds. Check the CDN connection and retry.');
+    }
+    if(faceapi.tf&&typeof faceapi.tf.ready==='function'){
+     showSearchProgress('Starting AI engine','All model files downloaded. Starting the phone AI engine...');
+     await withTimeout(faceapi.tf.ready(),20000,'The phone AI engine did not finish starting. Close other browser tabs and retry.');
+    }
+    return {backend:faceapi.tf&&faceapi.tf.getBackend?faceapi.tf.getBackend():'browser default'};
+   })();
+   try{return await libraryLoadPromise;}catch(error){libraryLoadPromise=null;throw error;}
   }
-  return response;
- }
- async function prepareModelWeights(job){
-  if(job.assetsPrepared)return;
-  showSearchProgress('Checking '+job.label,`Checking the model manifest on your website server...`);
-  const manifestResponse=await fetchModelAsset('model/'+job.manifest,120000);
-  const manifest=await manifestResponse.json();
-  if(!Array.isArray(manifest)||!manifest.length)throw new Error(job.label+' manifest is empty or invalid.');
-  const paths=[];
-  manifest.forEach(group=>(group.paths||[]).forEach(path=>{if(typeof path==='string'&&/^[A-Za-z0-9._-]+$/.test(path)&&!paths.includes(path))paths.push(path);}));
-  if(!paths.length)throw new Error(job.label+' manifest does not list any model weight files.');
-  for(let i=0;i<paths.length;i++){
-   showSearchProgress('Preparing '+job.label+' weights',`Downloading/caching model file ${i+1} of ${paths.length}. This is normally needed only once per phone and server.`);
-   const response=await fetchModelAsset('model/'+paths[i],180000);
-   const bytes=await response.arrayBuffer();
-   if(bytes.byteLength<10000)throw new Error('The model weight file '+paths[i]+' is incomplete or invalid.');
-  }
-  job.assetsPrepared=true;
- }
- async function loadOneModel(job){
-  if(loadedModels[job.key])return;
-  showSearchProgress('Loading '+job.label,`The secure server cache is preparing ${job.label}. First use downloads it once; later guests reuse the cached file.`);
-  // Abort model-asset fetches if the timeout is reached, so a failed attempt cannot
-  // continue in the background and collide with the Retry attempt.
-  const originalFetch=window.fetch.bind(window),controllers=new Set();
-  window.fetch=(input,init={})=>{
-   const requestUrl=typeof input==='string'?input:(input&&input.url?input.url:String(input));
-   if(requestUrl.includes('action=model_asset')){
-    const controller=new AbortController();controllers.add(controller);
-    const next={...init,cache:'force-cache',signal:controller.signal};
-    return originalFetch(input,next).finally(()=>controllers.delete(controller));
-   }
-   return originalFetch(input,init);
-  };
-  try{
-   await withTimeout(job.load(MODEL_BASE),150000,job.label+' could not finish downloading in 150 seconds. Check the hosting server outbound HTTPS and try again.');
-   loadedModels[job.key]=true;
-  }catch(error){controllers.forEach(controller=>controller.abort());throw error;}
-  finally{window.fetch=originalFetch;}
- }
- async function loadFaceModels(){
-  await loadFaceApiLibrary();
-  const backend=await initialiseTensorBackend();
-  const jobs=[
-   {key:'ssd',label:'face detector',manifest:'ssd_mobilenetv1_model-weights_manifest.json',assetsPrepared:false,load:base=>faceapi.nets.ssdMobilenetv1.loadFromUri(base)},
-   {key:'landmarks',label:'face landmark model',manifest:'face_landmark_68_model-weights_manifest.json',assetsPrepared:false,load:base=>faceapi.nets.faceLandmark68Net.loadFromUri(base)},
-   {key:'recognition',label:'face recognition model',manifest:'face_recognition_model-weights_manifest.json',assetsPrepared:false,load:base=>faceapi.nets.faceRecognitionNet.loadFromUri(base)}
-  ];
-  for(const job of jobs){await prepareModelWeights(job);await loadOneModel(job);}
-  showSearchProgress('Finishing AI setup','All three models are loaded. Running a final engine check...');
-  await withTimeout(faceapi.tf.ready(),15000,'The phone AI engine did not finish its final setup.');
-  return {backend,modelSource:'AlbumStudio PRO server cache'};
- }
- $('retryBtn').addEventListener('click',()=>{if(pageLoadPromise)return;load().catch(error=>console.error('[AlbumStudio PRO] Retry failed:',error));});
+$('retryBtn').addEventListener('click',()=>{if(pageLoadPromise)return;load().catch(error=>console.error('[AlbumStudio PRO] Retry failed:',error));});
  async function api(url,options={}){
   const timeoutMs=Number(options.timeoutMs||15000),fetchOptions={...options};delete fetchOptions.timeoutMs;
   const r=await fetchTimed(url,fetchOptions,timeoutMs);let d;
