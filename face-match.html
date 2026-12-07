@@ -14,6 +14,13 @@
 .status{background:#0c1225;border:1px solid #5c4f84;border-radius:11px;margin-top:12px;padding:12px;color:#e6dcf4;font-size:11px;line-height:1.55;white-space:pre-wrap}.consent{font-size:10px;color:#c9bfd9;line-height:1.55;margin:12px 0 0}.tag{display:inline-block;border:1px solid #45d9c088;color:#aaffdf;background:#063d3b88;border-radius:30px;padding:5px 10px;font-size:9px;font-weight:900;letter-spacing:.8px;margin-bottom:10px}
 .results-heading{display:flex;align-items:center;gap:9px;margin-bottom:4px}.results-heading .section-icon{background:linear-gradient(135deg,#1cc8b7,#2583e7)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}.photo{background:linear-gradient(145deg,#251c42,#101a2e);border:1px solid #ffffff2c;border-radius:14px;padding:7px;min-width:0;overflow:hidden;box-shadow:0 8px 22px #0003}.photo-visual{position:relative;overflow:hidden;border-radius:9px;background:#101a2e}.photo img.photo-image{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.photo-watermark{position:absolute;right:7px;bottom:7px;width:76px;height:42px;object-fit:contain;padding:4px;background:#fffdf0e8;border:1px solid #f7d58c;border-radius:8px;box-shadow:0 2px 10px #0007}.photo a{display:block;text-decoration:none;color:#ffe1a3;text-align:center;font-size:10px;font-weight:800;padding:8px 2px 3px}.download-btn{margin-top:3px;padding:10px 8px;font-size:10px;border-radius:9px;background:linear-gradient(100deg,#078f79,#13a5a5)}.result-count{display:inline-flex;padding:6px 10px;border:1px solid #25d8b466;background:#063e3b;color:#aaffdf;border-radius:30px;font-size:10px;font-weight:850}
 .smallprint{font-size:10px;color:#aa9dbf;text-align:center;margin-top:18px}.hidden{display:none!important}
+.search-progress{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #8062ff88;background:linear-gradient(110deg,#21123dcc,#102b48dd);border-radius:13px;color:#fff2fb}
+.search-spinner{width:27px;height:27px;flex:0 0 27px;border:3px solid #ffffff33;border-top-color:#ffd77d;border-right-color:#ff4f91;border-radius:50%;animation:fmSpin .8s linear infinite}
+.search-progress strong{display:block;font-size:12px}.search-progress small{display:block;color:#d7c7e9;font-size:10px;line-height:1.5;margin-top:2px}
+.search-progress.done .search-spinner{animation:none;border:0;background:linear-gradient(135deg,#14c8a0,#277be8);position:relative}
+.search-progress.done .search-spinner:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-weight:900}
+@keyframes fmSpin{to{transform:rotate(360deg)}}
+.search-ready-note{font-size:10px;color:#d4c8e8;margin-top:8px}
 @media(max-width:420px){.wrap{padding:13px 11px 32px}.hero{padding:18px 15px;border-radius:19px}.hero-main{grid-template-columns:1fr 112px}.couple-art{max-width:112px}.hero h1{font-size:25px}.card{padding:15px;border-radius:17px}.grid{gap:8px}.photo-watermark{width:62px;height:35px}.camera-actions{gap:7px}}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
@@ -118,8 +125,10 @@
   if(!file){$('selfieChosen').textContent='No selfie selected yet.';return;}
   $('selfieChosen').textContent=(source||'Selfie ready')+': '+(file.name||'Camera photo')+' · '+(file.size/1048576).toFixed(2)+' MB';
   $('resultsCard').style.display='none';
-  $('findBtn').disabled=!ready;
-  say('Selfie is ready. Press Find My Photos to search.');
+  hideSearchProgress();
+  syncFindButton();
+  if(ready){say('Selfie is ready. Press Find My Photos to search.');}
+  else{say('Selfie captured successfully. Preparing the AI search engine — you do not need to take the selfie again.');}
  }
  async function openCamera(){
   if(searchBusy)return;
@@ -202,6 +211,7 @@
 
  async function load(){try{
   if(!/^[a-f0-9]{24}$/.test(id)||!/^([a-f0-9]{64})$/.test(key))throw new Error('This QR link is invalid. Scan a new QR code.');
+  showSearchProgress('Opening your wedding gallery','Loading the album and preparing the AI search engine. The first visit may take a little longer.');
   info=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key));
   $('albumTitle').textContent=info.title||'Find Your Wedding Photos';
   $('heroAlbumTitle').textContent=info.title||'Wedding Memories';
@@ -210,46 +220,63 @@
   if(!window.faceapi)throw new Error('The Face AI library could not be loaded. Check your internet connection.');
   await Promise.all([faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL)]);
   if(faceapi.tf&&typeof faceapi.tf.ready==='function')await faceapi.tf.ready();
-  ready=true;$('findBtn').disabled=false;say(`${info.photo_count} album photos are ready to search. Choose a selfie from your camera or gallery.`);
- }catch(e){say('Error: '+e.message);}}
- $('selfie').addEventListener('change',()=>{
-  const file=$('selfie').files&&$('selfie').files[0];
-  if(file)say('Selfie selected: '+file.name+' ('+(file.size/1048576).toFixed(2)+' MB). Press Find My Photos to search.');
- });
+  ready=true;syncFindButton();hideSearchProgress();
+  say(`${info.photo_count} wedding photos are ready. Take or choose a selfie; the selfie image itself is never uploaded.`);
+  if(selectedFile())say('AI is ready. Your selfie is already selected — tap Find My Photos.');
+ }catch(e){ready=false;syncFindButton();showSearchProgress('Gallery could not be prepared',e.message,true);say('Error: '+e.message);}}
+ $('selfie').addEventListener('change',()=>{const file=$('selfie').files&&$('selfie').files[0];if(file)setSelectedSelfie(file,'Gallery photo');});
  $('findBtn').addEventListener('click',async()=>{
-  const file=selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0]);if(!file)return alert('Take a selfie with the camera or choose one from the gallery first.');if(!ready||searchBusy)return;
-  searchBusy=true;$('findBtn').disabled=true;$('resultsCard').style.display='none';
-  let decoded=null,baseCanvas=null,flipCanvas=null;
+  const file=selectedFile();
+  if(!file)return alert('Take a selfie with the camera or choose one from the gallery first.');
+  if(!ready||searchBusy){if(!ready)say('The AI search is still preparing. Keep this page open; you do not need to take the selfie again.');return;}
+  searchBusy=true;syncFindButton();$('resultsCard').style.display='none';
+  let decoded=null,baseCanvas=null,flipCanvas=null,slowNoticeTimer=null,elapsedSeconds=0;
   try{
-   say('Opening your selfie and correcting its phone-photo orientation...');
+   showSearchProgress('Preparing your selfie','Your photo stays on this phone. The server receives only a small face signature.');
+   say('Preparing your selfie for a private on-device face check...');
    decoded=await decodeSelfie(file);baseCanvas=makeAnalysisCanvas(decoded.source);decoded.close();decoded=null;
-   say('Checking your face...');
+   showSearchProgress('Finding your face','Checking the main face in the selfie on this phone.');
+   say('Checking your face on this phone...');
    const normalDescriptor=await descriptorFromCanvas(baseCanvas);
-   // Front-camera selfies may be stored as mirrored images. Check both orientations.
-   flipCanvas=mirrorCanvas(baseCanvas);
-   const mirroredDescriptor=await descriptorFromCanvas(flipCanvas);
-   const descriptors=[];
-   if(normalDescriptor)descriptors.push(normalDescriptor);
-   if(mirroredDescriptor){
-    const isDuplicate=normalDescriptor&&mirroredDescriptor.every((v,i)=>Math.abs(v-normalDescriptor[i])<1e-7);
-    if(!isDuplicate)descriptors.push(mirroredDescriptor);
+   if(!normalDescriptor)throw new Error('We could not detect a face. Try a brighter selfie with your full face looking towards the camera.');
+
+   showSearchProgress('Searching wedding photos',`Checking up to ${info.photo_count||'all'} uploaded wedding photos. Keep this page open; your selfie image is not being uploaded.`);
+   say('Face found. Searching the wedding album now...');
+   const tick=setInterval(()=>{
+    elapsedSeconds+=6;
+    if(elapsedSeconds>=6){
+     const detail=elapsedSeconds<18?'The album is being checked. This can take a little longer for large galleries.':`Still searching after ${elapsedSeconds} seconds. Please keep this page open — do not retake the selfie.`;
+     showSearchProgress('Searching wedding photos',detail);
+     say(detail);
+    }
+   },6000);
+   let firstResponse;
+   try{
+    firstResponse=await api(API+'?action=match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,key,descriptor:normalDescriptor}),signal:AbortSignal.timeout?AbortSignal.timeout(90000):undefined});
+   }finally{clearInterval(tick);}
+   let matches=firstResponse.matches||[];
+   let responseInfo=firstResponse;
+   // Only spend time on mirrored-image inference if the normal selfie produced no candidates.
+   if(!matches.length){
+    showSearchProgress('Checking selfie orientation','No close result in the first pass. Checking the front-camera mirrored view once.');
+    flipCanvas=mirrorCanvas(baseCanvas);
+    const mirroredDescriptor=await descriptorFromCanvas(flipCanvas);
+    if(mirroredDescriptor&&!mirroredDescriptor.every((v,i)=>Math.abs(v-normalDescriptor[i])<1e-7)){
+     let second;
+     const retryTick=setInterval(()=>{elapsedSeconds+=6;showSearchProgress('Checking selfie orientation',`The album server is still checking the second selfie orientation (${elapsedSeconds}s). Keep this page open.`);},6000);
+     try{second=await api(API+'?action=match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,key,descriptor:mirroredDescriptor}),signal:AbortSignal.timeout?AbortSignal.timeout(90000):undefined});}
+     finally{clearInterval(retryTick);}
+     responseInfo=second;matches=second.matches||[];
+    }
    }
-   if(!descriptors.length)throw new Error('No face was detected. Try a brighter, front-facing selfie where your face is larger and clearly visible. If the photo is HEIC, choose a JPG or PNG copy.');
-   say('Face detected. Searching the album...');
-   const found=new Map(),searchErrors=[];
-   // The existing PHP API accepts one descriptor per request, so keep its format unchanged.
-   for(let i=0;i<descriptors.length;i++){
-    try{
-     const response=await api(API+'?action=match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,key,descriptor:descriptors[i]})});
-     (response.matches||[]).forEach(item=>{if(item&&item.file&&!found.has(String(item.file)))found.set(String(item.file),item);});
-    }catch(error){searchErrors.push(error);}
-   }
-   if(!found.size&&searchErrors.length===descriptors.length)throw searchErrors[0];
-   const matchedPhotos=Array.from(found.values());
+   const unique=new Map();matches.forEach(item=>{if(item&&item.file&&!unique.has(String(item.file)))unique.set(String(item.file),item);});
+   const matchedPhotos=Array.from(unique.values());
    const host=$('results');host.innerHTML='';
-   if(!matchedPhotos.length){$('resultMeta').textContent='No likely matches were found for this selfie. Try another clear photo, preferably with your face looking directly at the camera.';}
-   else{
-    $('resultMeta').textContent=`${matchedPhotos.length} potential matches found.`;
+   if(!matchedPhotos.length){
+    const scanned=Number(responseInfo.photos_scanned||firstResponse.photos_scanned||info.photo_count||0);
+    $('resultMeta').textContent=`We checked ${scanned} album photos but did not find a close match. Try another clear selfie in brighter light, with your face closer to the camera.`;
+   }else{
+    $('resultMeta').textContent=`${matchedPhotos.length} possible matches found from ${Number(responseInfo.photos_scanned||firstResponse.photos_scanned||info.photo_count||0)} checked photos. Review before downloading.`;
     matchedPhotos.forEach(item=>{
      const card=document.createElement('div');card.className='photo';
      const visual=document.createElement('div');visual.className='photo-visual';
@@ -264,13 +291,18 @@
     });
    }
    $('resultsCard').style.display='block';
-   say(searchErrors.length?'Search completed with a partial server response. Review the available matches.':'Search complete. Review the photos to confirm the matches.');
-  }catch(e){say('Error: '+(e&&e.message?e.message:String(e)));}
+   showSearchProgress('Search complete',matchedPhotos.length?`${matchedPhotos.length} possible photos found. Select Download with Studio Logo to save a branded copy.`:'No close match was found this time. Your selfie is still ready to use again.',true);
+   say(matchedPhotos.length?'Search complete. Your matching photos are below.':'Search complete. No close match was found. You can try another selfie without leaving this page.');
+   $('resultsCard').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+   const message=e&&e.name==='TimeoutError'?'The album is taking longer than usual to respond. Your selfie is safe on this phone. Please try Search Again in a moment.':(e&&e.message?e.message:String(e));
+   say('Search could not finish: '+message);showSearchProgress('Search paused',message,true);
+  }
   finally{
    if(decoded)decoded.close();
    if(baseCanvas){baseCanvas.width=1;baseCanvas.height=1;}
    if(flipCanvas){flipCanvas.width=1;flipCanvas.height=1;}
-   searchBusy=false;$('findBtn').disabled=!ready;stopCamera();
+   searchBusy=false;syncFindButton();stopCamera();
   }
  });
  load();
