@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1220"><title>Find My Wedding Photos — AlbumStudio PRO</title><!-- Build: 2026-12-07-FM-LF2 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1220"><meta name="face-match-build" content="2026-12-07-matchfix-2"><title>Find My Wedding Photos — AlbumStudio PRO</title><!-- Build: 2026-12-07-FM-LF2 -->
 <style>
 :root{color-scheme:dark;--ink:#fff8f4;--muted:#f2dbe5;--pink:#ff4f91;--gold:#ffd77d;--violet:#8062ff;--glass:#180f2ddd;--line:#ffffff2b}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 5%,#6e236f 0,transparent 38%),radial-gradient(ellipse at 95% 20%,#123c69 0,transparent 36%),linear-gradient(145deg,#160e2d,#241038 52%,#0c1830);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,sans-serif}
@@ -79,11 +79,16 @@
  const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
  const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
  const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='';
+ // Prefer the library's documented alternate CDN first, then use independent mirrors.
  const FACE_API_SOURCES=[
+  'https://unpkg.dev/@vladmandic/face-api@1.7.15/dist/face-api.js',
   'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',
-  'https://unpkg.com/@vladmandic/face-api@1.7.15/dist/face-api.js'
+  'https://unpkg.com/@vladmandic/face-api@1.7.15/dist/face-api.js',
+  'https://vladmandic.github.io/face-api/dist/face-api.js'
  ];
  const MODEL_BASES=[
+  'https://vladmandic.github.io/face-api/model',
+  'https://unpkg.dev/@vladmandic/face-api@1.7.15/model',
   'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model',
   'https://unpkg.com/@vladmandic/face-api@1.7.15/model'
  ];
@@ -117,48 +122,81 @@
   }finally{clearTimeout(timer);}
  }
  async function loadFaceApiLibrary(){
-  if(window.faceapi)return;
+  if(window.faceapi&&window.faceapi.nets)return;
   let lastError=null;
   for(let i=0;i<FACE_API_SOURCES.length;i++){
-   const src=FACE_API_SOURCES[i];showSearchProgress('Loading AI face engine',`Connecting to AI library source ${i+1} of ${FACE_API_SOURCES.length}...`);
+   const src=FACE_API_SOURCES[i];
+   showSearchProgress('Loading AI face engine',`Trying AI library source ${i+1} of ${FACE_API_SOURCES.length}...`);
+   const script=document.createElement('script');script.src=src;script.async=true;script.crossOrigin='anonymous';
    try{
     await withTimeout(new Promise((resolve,reject)=>{
-     const script=document.createElement('script');script.src=src;script.async=true;script.crossOrigin='anonymous';
-     script.onload=()=>window.faceapi?resolve():reject(new Error('AI library loaded without its engine.'));
-     script.onerror=()=>reject(new Error('Could not download the AI library from this source.'));
+     script.onload=()=>window.faceapi&&window.faceapi.nets?resolve():reject(new Error('The library file opened, but the Face AI engine was not created.'));
+     script.onerror=()=>reject(new Error('This AI library mirror could not be reached.'));
      document.head.appendChild(script);
-    }),18000,'AI library download timed out.');
-    if(window.faceapi)return;
-   }catch(error){lastError=error;}
+    }),20000,'The AI library source timed out.');
+    if(window.faceapi&&window.faceapi.nets)return;
+   }catch(error){lastError=error;script.remove();}
   }
-  throw new Error('The AI Face Engine could not load from either download source. Check mobile internet or try again. '+(lastError?lastError.message:''));
+  throw new Error('The Face AI library could not be downloaded from the available sources. Check mobile data/Wi-Fi or try again. '+(lastError?lastError.message:''));
+ }
+ async function initialiseTensorBackend(){
+  const tf=window.faceapi&&window.faceapi.tf;
+  if(!tf||typeof tf.setBackend!=='function')throw new Error('The TensorFlow engine is missing from the Face AI library.');
+  const errors=[];
+  // WebGL is fastest on most phones; CPU is a compatibility fallback for devices
+  // where WebGL initialization is blocked or unsupported.
+  for(const backend of ['webgl','cpu']){
+   try{
+    showSearchProgress('Preparing phone AI engine',backend==='webgl'?'Starting the phone graphics engine...':'Trying compatibility mode for this phone...');
+    const accepted=await withTimeout(tf.setBackend(backend),15000,'The phone AI engine did not respond.');
+    if(accepted===false)throw new Error(backend+' backend is unavailable.');
+    await withTimeout(tf.ready(),20000,'TensorFlow initialization timed out.');
+    const active=typeof tf.getBackend==='function'?tf.getBackend():backend;
+    if(active)return active;
+   }catch(error){errors.push(backend+': '+(error.message||error));}
+  }
+  throw new Error('This phone could not start the AI engine. '+errors.join(' | '));
  }
  async function loadFaceModels(){
   await loadFaceApiLibrary();
-  const manifestFiles=['ssd_mobilenetv1_model-weights_manifest.json','face_landmark_68_model-weights_manifest.json','face_recognition_model-weights_manifest.json'];
+  const backend=await initialiseTensorBackend();
+  const jobs=[
+   {key:'ssd',label:'Face detection model',file:'ssd_mobilenetv1_model-weights_manifest.json',load:base=>faceapi.nets.ssdMobilenetv1.loadFromUri(base)},
+   {key:'landmarks',label:'Face landmark model',file:'face_landmark_68_model-weights_manifest.json',load:base=>faceapi.nets.faceLandmark68Net.loadFromUri(base)},
+   {key:'recognition',label:'Face recognition model',file:'face_recognition_model-weights_manifest.json',load:base=>faceapi.nets.faceRecognitionNet.loadFromUri(base)}
+  ];
+  const loaded={ssd:false,landmarks:false,recognition:false};
   let lastError=null;
   for(let i=0;i<MODEL_BASES.length;i++){
    const base=MODEL_BASES[i];
    try{
-    showSearchProgress('Checking AI model files',`Preparing face detection models (${i+1}/${MODEL_BASES.length})...`);
-    const checks=await Promise.all(manifestFiles.map(async file=>{
-     const response=await fetchTimed(base+'/'+file,{cache:'force-cache'},12000);
-     if(!response.ok)throw new Error('AI model file unavailable: '+file+' (HTTP '+response.status+').');
-     return response.json();
-    }));
-    if(!checks.every(Array.isArray))throw new Error('The AI model manifest is invalid.');
-    showSearchProgress('Downloading AI face models','First visit may take 15–45 seconds on mobile data. You do not need to take the selfie again.');
-    const modelPromise=Promise.all([
-     faceapi.nets.ssdMobilenetv1.loadFromUri(base),
-     faceapi.nets.faceLandmark68Net.loadFromUri(base),
-     faceapi.nets.faceRecognitionNet.loadFromUri(base)
-    ]);
-    await withTimeout(modelPromise,75000,'AI model download is taking too long. Check the internet connection, then tap Refresh & Try Again.');
-    if(faceapi.tf&&typeof faceapi.tf.ready==='function')await withTimeout(faceapi.tf.ready(),15000,'AI engine initialization timed out.');
-    return;
-   }catch(error){lastError=error;}
+    showSearchProgress('Checking AI model files',`Checking model source ${i+1} of ${MODEL_BASES.length}...`);
+    // Validate each manifest before downloading its multi-megabyte weight shards.
+    for(const job of jobs){
+     const response=await fetchTimed(base+'/'+job.file,{cache:'force-cache'},15000);
+     if(!response.ok)throw new Error(job.label+' manifest returned HTTP '+response.status+'.');
+     const manifest=await response.json();
+     if(!Array.isArray(manifest)||!manifest.length)throw new Error(job.label+' manifest is empty or invalid.');
+    }
+    for(const job of jobs){
+     if(loaded[job.key])continue;
+     showSearchProgress('Downloading AI face models',`${job.label}: loading. First use may take a little longer; your selfie is already saved on this phone.`);
+     // Load one model at a time to avoid memory spikes on lower-RAM phones.
+     await withTimeout(job.load(base),100000,job.label+' is taking too long to download. Try a stronger Wi-Fi connection, then tap Refresh & Try Again.');
+     loaded[job.key]=true;
+    }
+    showSearchProgress('Finishing AI setup',`AI models loaded. Preparing ${backend.toUpperCase()} processing...`);
+    await withTimeout(faceapi.tf.ready(),15000,'The AI engine did not finish starting.');
+    return {backend,modelSource:base};
+   }catch(error){
+    lastError=error;
+    // If every model is already present, the error happened after downloads; do not
+    // try to download them again from another mirror.
+    if(loaded.ssd&&loaded.landmarks&&loaded.recognition)break;
+   }
   }
-  throw new Error('The AI models could not be prepared. Check mobile data/Wi-Fi and tap Refresh & Try Again. '+(lastError?lastError.message:''));
+  const loadedNames=jobs.filter(job=>loaded[job.key]).map(job=>job.label).join(', ')||'none';
+  throw new Error('AI setup stopped. Loaded: '+loadedNames+'. '+(lastError?lastError.message:'No model source responded.'));
  }
  $('retryBtn').addEventListener('click',()=>location.reload());
  async function api(url,options={}){
@@ -193,7 +231,15 @@
  }
  async function descriptorFromCanvas(canvas){
   const detect=confidence=>faceapi.detectAllFaces(canvas,new faceapi.SsdMobilenetv1Options({minConfidence:confidence})).withFaceLandmarks().withFaceDescriptors();
-  let detections=await detect(0.30);
+  let detections;
+  try{detections=await detect(0.30);}
+  catch(error){
+   // A few mobile GPUs fail during the first WebGL inference even after startup.
+   if(faceapi.tf&&faceapi.tf.getBackend&&faceapi.tf.getBackend()!=='cpu'){
+    const switched=await faceapi.tf.setBackend('cpu');
+    if(switched!==false){await faceapi.tf.ready();detections=await detect(0.30);}else throw error;
+   }else throw error;
+  }
   // Some phone selfies have softer light / motion blur; retry slightly more gently.
   if(!detections.length)detections=await detect(0.22);
   if(!detections.length)return null;
@@ -318,13 +364,14 @@
    $('albumTitle').textContent=info.title||'Find Your Wedding Photos';
    $('heroAlbumTitle').textContent=info.title||'Wedding Memories';
    if(Number(info.photo_count||0)<1)throw new Error('This wedding gallery has no active photos yet. Please ask the studio to finish uploading the photos.');
+   if(Number(info.face_count||0)<1)throw new Error('The album has photos, but no face data was saved for matching. The studio must re-process or re-upload the wedding photos with AI enabled.');
    // Logo loading must never block Face AI startup. Use the AS fallback immediately.
    loadStudioBranding().catch(error=>console.warn('[AlbumStudio PRO] Logo loading issue:',error));
-   showSearchProgress('Loading AI face engine','Connecting to the AI library. If one source is unavailable, a backup source will be tried.');
-   say('Loading the AI face engine...');
-   await loadFaceModels();
+   showSearchProgress('Loading AI face engine','Trying the documented AI CDN and independent backup sources.');
+   say('Loading the AI face engine and choosing the best phone processor...');
+   const aiSetup=await loadFaceModels();
    ready=true;syncFindButton();hideSearchProgress();retry.classList.add('hidden');
-   say(`${info.photo_count} wedding photos are ready. Take or choose a selfie; your selfie image is never uploaded.`);
+   say(`${info.photo_count} wedding photos and ${info.face_count} face records are ready. AI engine: ${aiSetup.backend}. Take or choose a selfie.`);
    if(selectedFile())say('AI is ready. Your selfie is already selected — tap Find My Photos.');
   }catch(error){
    ready=false;syncFindButton();
@@ -384,7 +431,10 @@
    const host=$('results');host.innerHTML='';
    if(!matchedPhotos.length){
     const scanned=Number(responseInfo.photos_scanned||firstResponse.photos_scanned||info.photo_count||0);
-    $('resultMeta').textContent=`We checked ${scanned} album photos but did not find a close match. Try another clear selfie in brighter light, with your face closer to the camera.`;
+    const facesScanned=Number(responseInfo.faces_scanned||firstResponse.faces_scanned||info.face_count||0);
+    const closest=responseInfo.closest_distance??firstResponse.closest_distance;
+    const nearest=closest===null||closest===undefined?'':' Nearest face distance: '+Number(closest).toFixed(3)+'.';
+    $('resultMeta').textContent=`We checked ${scanned} wedding photos and ${facesScanned} face records but did not find a close match.${nearest} Try another clear selfie in brighter light, with your face closer to the camera.`;
    }else{
     $('resultMeta').textContent=`${matchedPhotos.length} possible matches found from ${Number(responseInfo.photos_scanned||firstResponse.photos_scanned||info.photo_count||0)} checked photos. Review before downloading.`;
     matchedPhotos.forEach(item=>{
