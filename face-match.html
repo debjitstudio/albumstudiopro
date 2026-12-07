@@ -2,11 +2,30 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1220"><title>Find My Wedding Photos — AlbumStudio PRO</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1220;--panel:#151f2e;--line:#2d3e55;--muted:#9aaec5;--cyan:#22d3ee;--green:#10b981}*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#142d46,#0b1220 50%,#090e18);color:#eef7ff;font-family:system-ui,Segoe UI,Arial,sans-serif}.wrap{width:min(680px,100%);margin:0 auto;padding:22px 15px 42px}.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}.mark{height:42px;width:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#0e7490,#4338ca);font-size:24px}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px}.card{background:#111b2aee;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 16px 45px #0005;margin-bottom:13px}.card h1{margin:0 0 8px;font-size:21px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.btn{width:100%;border:0;border-radius:9px;padding:13px 15px;background:linear-gradient(100deg,#0891b2,#2563eb);color:#fff;font-weight:800;font-size:14px;cursor:pointer}.btn:disabled{opacity:.45}.file{display:block;width:100%;margin:15px 0;color:#cbd5e1;font-size:12px}.status{background:#0a1422;border:1px solid #304158;border-radius:9px;margin-top:12px;padding:11px;color:#b8c8dc;font-size:12px;line-height:1.5;white-space:pre-wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{background:#0a1422;border:1px solid #304158;border-radius:9px;padding:7px;min-width:0}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#182436}.photo a{display:block;text-decoration:none;color:#a5f3fc;text-align:center;font-size:11px;font-weight:700;padding:7px 2px}.tag{display:inline-block;border:1px solid #17634f;color:#6ee7b7;background:#063b32;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:800;margin-bottom:10px}.consent{font-size:10px;color:#a9b9cc;line-height:1.55;margin:12px 0}.smallprint{font-size:10px;color:#70869d;text-align:center;margin-top:20px}@media(min-width:580px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.camera-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.camera-actions .btn{font-size:13px;padding:12px 8px}.btn.secondary{background:#26374d;border:1px solid #405674}.camera-panel{border:1px solid #35506c;background:#081321;border-radius:12px;padding:10px;margin:12px 0}.camera-panel video{display:block;width:100%;max-height:420px;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:8px;transform:scaleX(-1)}.camera-controls{margin-bottom:2px}.selfie-chosen{padding:8px 10px;border:1px solid #2d4059;border-radius:8px;background:#0a1422;margin:10px 0}.hidden{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script></head><body><main class="wrap">
 <div class="brand"><div class="mark">◎</div><div><strong>AlbumStudio PRO</strong><small>AI Face Match Photo Search</small></div></div>
-<section class="card" id="searchCard"><span class="tag">AI PHOTO SEARCH</span><h1 id="albumTitle">Find Your Wedding Photos</h1><p class="muted">Choose a clear selfie from your phone camera or gallery. AI will find photos in the album that may match your face.</p>
-<input class="file" id="selfie" type="file" accept="image/*"><button class="btn" id="findBtn" disabled>Find My Photos</button><p class="consent">Your selfie is processed on this device. Only a face descriptor is sent to the server for matching; your selfie image is never uploaded or saved. Use a clear, front-facing selfie in good lighting, with only one person in the frame. Camera or gallery photos are supported. Your selfie stays on this device.</p><div id="status" class="status">Loading album and AI model...</div></section>
+<section class="card" id="searchCard"><span class="tag">AI PHOTO SEARCH</span><h1 id="albumTitle">Find Your Wedding Photos</h1><p class="muted">Take a selfie with your phone camera or choose one from your gallery. AI will find photos in the album that may match your face.</p>
+<div class="camera-actions">
+ <button class="btn" type="button" id="openCameraBtn">📷 Take Selfie</button>
+ <button class="btn secondary" type="button" id="galleryBtn">🖼 Choose from Gallery</button>
+</div>
+<input class="file hidden" id="selfie" type="file" accept="image/*">
+<input class="hidden" id="cameraFallback" type="file" accept="image/*" capture="user">
+<div id="cameraPanel" class="camera-panel hidden">
+ <video id="liveCamera" autoplay playsinline muted></video>
+ <div class="camera-actions camera-controls">
+  <button class="btn" type="button" id="captureSelfieBtn">Capture Selfie</button>
+  <button class="btn secondary" type="button" id="closeCameraBtn">Close Camera</button>
+ </div>
+ <button class="btn secondary hidden" type="button" id="nativeCameraBtn" style="margin-top:8px">Try Phone Camera</button>
+ <p class="muted" id="cameraHint">Allow camera access when your browser asks. Your selfie will stay on this device.</p>
+</div>
+<div id="selfieChosen" class="selfie-chosen muted">No selfie selected yet.</div>
+<button class="btn" id="findBtn" disabled>Find My Photos</button>
+<p class="consent">Your selfie is processed on this device. Only a face descriptor is sent to the server for matching; your selfie image is never uploaded or saved. Use a clear, front-facing selfie in good lighting, with only one person in the frame. Your selfie stays on this device.</p><div id="status" class="status">Loading album and AI model...</div></section>
 <section id="resultsCard" class="card" style="display:none"><h2 style="font-size:17px;margin:0 0 10px">Photos That May Match You</h2><p id="resultMeta" class="muted"></p><div id="results" class="grid"></div></section>
 <div class="smallprint">AI Face Match results are predictions. Review each photo to confirm the match.</div>
 </main>
@@ -16,7 +35,7 @@
  const API='https://addguru.xyz/albumstudio/face-match-api.php';
  const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
  const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
- const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false;
+ const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null;
  function say(t){$('status').textContent=t;}
  async function api(url,options={}){
   const r=await fetch(url,{cache:'no-store',...options});let d;
@@ -56,6 +75,60 @@
   detections.sort((a,b)=>b.detection.box.area-a.detection.box.area);
   return Array.from(detections[0].descriptor);
  }
+ function stopCamera(){
+  if(cameraStream){cameraStream.getTracks().forEach(track=>{try{track.stop();}catch(_){}});cameraStream=null;}
+  const video=$('liveCamera');if(video)video.srcObject=null;
+  $('cameraPanel').classList.add('hidden');
+ }
+ function setSelectedSelfie(file,source){
+  selectedSelfie=file||null;
+  if(!file){$('selfieChosen').textContent='No selfie selected yet.';return;}
+  $('selfieChosen').textContent=(source||'Selfie ready')+': '+(file.name||'Camera photo')+' · '+(file.size/1048576).toFixed(2)+' MB';
+  $('resultsCard').style.display='none';
+  $('findBtn').disabled=!ready;
+  say('Selfie is ready. Press Find My Photos to search.');
+ }
+ async function openCamera(){
+  if(searchBusy)return;
+  $('nativeCameraBtn').classList.add('hidden');
+  $('cameraHint').textContent='Requesting access to your front camera...';
+  $('cameraPanel').classList.remove('hidden');
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){
+   $('cameraHint').textContent='Live camera preview is not available in this browser. Try the phone camera picker below, or use the gallery.';
+   $('nativeCameraBtn').classList.remove('hidden');return;
+  }
+  try{
+   stopCamera();$('cameraPanel').classList.remove('hidden');
+   cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'user'},width:{ideal:1280},height:{ideal:960}}});
+   const video=$('liveCamera');video.srcObject=cameraStream;await video.play();
+   $('cameraHint').textContent='Camera is ready. Keep your face inside the frame, then tap Capture Selfie.';
+   $('captureSelfieBtn').disabled=false;
+  }catch(error){
+   stopCamera();$('cameraPanel').classList.remove('hidden');
+   $('cameraHint').textContent='The browser could not open the camera ('+(error&&error.name?error.name:'permission or device issue')+'). Allow camera permission in the browser settings, or use the phone camera picker below.';
+   $('nativeCameraBtn').classList.remove('hidden');
+  }
+ }
+ async function captureSelfie(){
+  const video=$('liveCamera');if(!cameraStream||!video.videoWidth||!video.videoHeight){$('cameraHint').textContent='Camera is not ready yet. Please wait or try again.';return;}
+  const canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx){$('cameraHint').textContent='Could not capture this camera frame. Please use the gallery.';return;}
+  // The browser returns the actual camera frame; the selfie matching flow checks both mirrored orientations.
+  ctx.drawImage(video,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.92));
+  canvas.width=1;canvas.height=1;
+  if(!blob){$('cameraHint').textContent='Could not create the selfie image. Please try again.';return;}
+  const file=new File([blob],'camera-selfie-'+Date.now()+'.jpg',{type:'image/jpeg',lastModified:Date.now()});
+  $('selfie').value='';$('cameraFallback').value='';setSelectedSelfie(file,'Camera selfie');stopCamera();
+ }
+ $('openCameraBtn').addEventListener('click',openCamera);
+ $('galleryBtn').addEventListener('click',()=>$('selfie').click());
+ $('captureSelfieBtn').addEventListener('click',captureSelfie);
+ $('closeCameraBtn').addEventListener('click',stopCamera);
+ $('nativeCameraBtn').addEventListener('click',()=>$('cameraFallback').click());
+ $('selfie').addEventListener('change',()=>{const file=$('selfie').files&&$('selfie').files[0];if(file){selectedSelfie=file;setSelectedSelfie(file,'Gallery photo');}});
+ $('cameraFallback').addEventListener('change',()=>{const file=$('cameraFallback').files&&$('cameraFallback').files[0];if(file){$('selfie').value='';setSelectedSelfie(file,'Phone camera photo');stopCamera();}});
+ window.addEventListener('pagehide',stopCamera);
  async function load(){try{
   if(!/^[a-f0-9]{24}$/.test(id)||!/^([a-f0-9]{64})$/.test(key))throw new Error('This QR link is invalid. Scan a new QR code.');
   info=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key));
@@ -71,7 +144,7 @@
   if(file)say('Selfie selected: '+file.name+' ('+(file.size/1048576).toFixed(2)+' MB). Press Find My Photos to search.');
  });
  $('findBtn').addEventListener('click',async()=>{
-  const file=$('selfie').files&&$('selfie').files[0];if(!file)return alert('Choose a selfie from your camera or gallery first.');if(!ready||searchBusy)return;
+  const file=selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0]);if(!file)return alert('Take a selfie with the camera or choose one from the gallery first.');if(!ready||searchBusy)return;
   searchBusy=true;$('findBtn').disabled=true;$('resultsCard').style.display='none';
   let decoded=null,baseCanvas=null,flipCanvas=null;
   try{
@@ -89,7 +162,7 @@
     if(!isDuplicate)descriptors.push(mirroredDescriptor);
    }
    if(!descriptors.length)throw new Error('No face was detected. Try a brighter, front-facing selfie where your face is larger and clearly visible. If the photo is HEIC, choose a JPG or PNG copy.');
-   say('Face detected. Searching both normal and front-camera mirrored views...');
+   say('Face detected. Searching the album...');
    const found=new Map(),searchErrors=[];
    // The existing PHP API accepts one descriptor per request, so keep its format unchanged.
    for(let i=0;i<descriptors.length;i++){
@@ -120,7 +193,7 @@
    if(decoded)decoded.close();
    if(baseCanvas){baseCanvas.width=1;baseCanvas.height=1;}
    if(flipCanvas){flipCanvas.width=1;flipCanvas.height=1;}
-   searchBusy=false;$('findBtn').disabled=!ready;
+   searchBusy=false;$('findBtn').disabled=!ready;stopCamera();
   }
  });
  load();
