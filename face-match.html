@@ -21,10 +21,31 @@
 .search-progress.done .search-spinner:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-weight:900}
 @keyframes fmSpin{to{transform:rotate(360deg)}}
 .search-ready-note{font-size:10px;color:#d4c8e8;margin-top:8px}
+
+.mode-card{background:linear-gradient(145deg,#20143cfa,#111f39f5);border:1px solid #ffffff35;border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 16px 44px #0005}
+.mode-card h2{font-size:17px;margin:0 0 5px}.mode-card>p{font-size:11px;color:#d0c5e2;margin:0 0 12px;line-height:1.55}
+.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-option{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:112px;padding:14px;border:1px solid #ffffff35;border-radius:14px;color:#fff;cursor:pointer;box-shadow:0 7px 20px #03081a55}
+.mode-option.ai{background:linear-gradient(135deg,#b82b80,#6146c9 60%,#277be8)}
+.mode-option.all{background:linear-gradient(135deg,#087f88,#145a9a 58%,#263f91)}
+.mode-option strong{font-size:13px}.mode-option small{font-size:10px;line-height:1.45;color:#f6eaff}.mode-icon{font-size:22px}
+.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:9px 0 12px}
+.gallery-toolbar .btn{width:auto;min-width:120px;padding:10px 13px;font-size:11px}
+.gallery-count{font-size:11px;color:#ddf9ff;border:1px solid #25d8b466;background:#063e3b;padding:7px 10px;border-radius:30px;font-weight:850}
+.gallery-status{background:#0c1225;border:1px solid #5c4f84;border-radius:11px;padding:10px 12px;color:#e6dcf4;font-size:11px;line-height:1.5;margin:10px 0}
+.gallery-card{background:linear-gradient(145deg,#251c42,#101a2e);border:1px solid #ffffff2c;border-radius:14px;padding:7px;min-width:0;overflow:hidden;box-shadow:0 8px 22px #0003}
+.gallery-card .photo-visual{position:relative;overflow:hidden;border-radius:9px;background:#101a2e}
+.gallery-card .photo-image{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.gallery-card .gallery-name{font-size:9px;color:#e7dff2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:7px 2px 3px}
+.gallery-card .photo-watermark{position:absolute;right:7px;bottom:7px;width:76px;height:42px;object-fit:contain;padding:4px;background:#fffdf0e8;border:1px solid #f7d58c;border-radius:8px;box-shadow:0 2px 10px #0007}
+.gallery-card .photo-watermark-text{position:absolute;right:7px;bottom:7px;padding:6px 8px;border:1px solid #f7d58c;border-radius:7px;background:#190f2de8;color:#fff2c8;font-size:8px;font-weight:900;box-shadow:0 2px 10px #0007}
+.gallery-card .download-btn{margin-top:3px;padding:10px 8px;font-size:10px;border-radius:9px;background:linear-gradient(100deg,#078f79,#13a5a5)}
+.gallery-load-more{margin-top:13px}
+@media(max-width:420px){.mode-options{gap:7px}.mode-option{padding:11px;min-height:120px}.gallery-toolbar .btn{flex:1}.gallery-card .photo-watermark{width:62px;height:35px}}
+
 @media(max-width:420px){.wrap{padding:13px 11px 32px}.hero{padding:18px 15px;border-radius:19px}.hero-main{grid-template-columns:1fr 112px}.couple-art{max-width:112px}.hero h1{font-size:25px}.card{padding:15px;border-radius:17px}.grid{gap:8px}.photo-watermark{width:62px;height:35px}.camera-actions{gap:7px}}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
 </head><body><main class="wrap">
 <div class="brand"><div class="brand-mark"><span id="brandFallback">AS</span><img class="brand-logo hidden" id="studioBrandLogo" alt="Studio logo"></div><div class="brand-copy"><strong>AlbumStudio PRO</strong><small>Studio Wedding Photo Gallery</small></div></div>
 <section class="hero" aria-label="Wedding gallery banner">
@@ -48,6 +69,15 @@
   <g fill="#ffe3a3"><circle cx="36" cy="104" r="3"/><circle cx="191" cy="22" r="3"/><circle cx="202" cy="143" r="2.5"/><circle cx="27" cy="177" r="2.5"/></g>
  </svg></div><div class="ornament">✧ ───── ♡ ───── ✧</div>
 </section>
+<section class="mode-card" id="modePanel">
+ <h2>Choose Your Wedding Photo Experience</h2>
+ <p>Find photos with AI Face Match, or browse the complete wedding gallery. Both options use the same QR code.</p>
+ <div class="mode-options">
+  <button type="button" class="mode-option ai" id="openFaceModeBtn"><span class="mode-icon">📸</span><strong>AI Find My Photos</strong><small>Take a selfie and search for photos that may contain you.</small></button>
+  <button type="button" class="mode-option all" id="openAllPhotosBtn"><span class="mode-icon">💖</span><strong>View All Photos</strong><small>Browse and download the wedding gallery, 30 photos at a time.</small></button>
+ </div>
+</section>
+<div id="faceModePanel" class="hidden">
 <section class="card" id="searchCard"><span class="tag">AI SELFIE PHOTO SEARCH</span><div class="section-head"><div class="section-icon">📸</div><div><h2>Find Your Wedding Photos</h2><div class="muted">Take a selfie or choose a photo from your phone.</div></div></div>
 <div class="camera-actions">
  <button class="btn" type="button" id="openCameraBtn">📷 Take Selfie</button>
@@ -71,71 +101,93 @@
 <div id="searchProgress" class="search-progress hidden" role="status" aria-live="polite"><div id="searchSpinner" class="search-spinner"></div><div><strong id="searchProgressTitle">Preparing your gallery</strong><small id="searchProgressDetail">Please keep this page open.</small></div></div>
 <button id="retryBtn" type="button" class="btn secondary hidden" style="margin-top:10px">↻ Refresh &amp; Try Again</button></section>
 <section id="resultsCard" class="card" style="display:none"><div class="results-heading"><div class="section-icon">💖</div><div><h2>Photos That May Match You</h2><div id="resultMeta" class="muted"></div></div></div><div id="results" class="grid"></div></section>
+</div>
+<section id="allPhotosPanel" class="card hidden">
+ <div class="results-heading"><div class="section-icon">🖼️</div><div><h2>All Wedding Photos</h2><div class="muted">Browse every uploaded photo. New photos appear after you refresh this gallery.</div></div></div>
+ <div class="gallery-toolbar"><span id="galleryCount" class="gallery-count">Loading photo count…</span><button type="button" id="refreshGalleryBtn" class="btn secondary">↻ Refresh Photos</button></div>
+ <div id="galleryStatus" class="gallery-status" role="status" aria-live="polite">Connecting to your wedding gallery…</div>
+ <div id="allPhotosGrid" class="grid"></div>
+ <button type="button" id="loadMorePhotosBtn" class="btn gallery-load-more hidden">Load More Photos</button>
+</section>
+
 <div class="smallprint">Made with ♥ by AlbumStudio PRO · AI matches are suggestions; please review your photos.</div>
 </main>
 <script>
 (() => {
  'use strict';
  const API='https://addguru.xyz/albumstudio/face-match-api.php';
-   // Restore the original, known working FaceAPI 1.7.15 loading path used by the Studio Admin.
-  // Load the FaceAPI library directly, matching the Studio Admin setup.
-  const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
-const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
+ // Match the Studio Admin's known FaceAPI build and model directory exactly.
+ const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
+ const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
  const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='';
-   let libraryLoadPromise=null,pageLoadPromise=null;
-  function say(t){$('status').textContent=t;}
-  function selectedFile(){return selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0])||null;}
-  function syncFindButton(){
-   const button=$('findBtn');if(!button)return;
-   const hasFile=!!selectedFile();
-   button.disabled=!(ready&&hasFile&&!searchBusy);
-   button.textContent=searchBusy?'Searching your photos...':(!ready?'Preparing AI Search...':'Find My Photos');
-  }
-  function showSearchProgress(title,detail,done=false){
-   const panel=$('searchProgress');if(!panel)return;
-   $('searchProgressTitle').textContent=title||'Please wait';
-   $('searchProgressDetail').textContent=detail||'';
-   panel.classList.remove('hidden');panel.classList.toggle('done',!!done);
-  }
-  function hideSearchProgress(){const panel=$('searchProgress');if(panel){panel.classList.add('hidden');panel.classList.remove('done');}}
-  function withTimeout(promise,ms,message){
-   let timer;
-   return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]).finally(()=>clearTimeout(timer));
-  }
-  async function fetchTimed(url,options={},timeoutMs=15000){
-   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
-   try{
-    return await fetch(url,{cache:'no-store',...options,signal:controller.signal});
-   }catch(error){
-    if(error&&error.name==='AbortError')throw new Error('The server did not respond within '+Math.round(timeoutMs/1000)+' seconds. Please check the network and try again.');
-    throw error;
-   }finally{clearTimeout(timer);}
-  }
-  async function loadFaceModels(){
-   if(!window.faceapi||!faceapi.nets)throw new Error('The Face Match AI library did not load from jsDelivr. Check the phone internet connection or allow cdn.jsdelivr.net.');
-   if(libraryLoadPromise)return libraryLoadPromise;
-   libraryLoadPromise=(async()=>{
-    const jobs=[
-     {label:'face detector',net:faceapi.nets.ssdMobilenetv1},
-     {label:'face landmark model',net:faceapi.nets.faceLandmark68Net},
-     {label:'face recognition model',net:faceapi.nets.faceRecognitionNet}
-    ];
-    for(let i=0;i<jobs.length;i++){
-     const job=jobs[i];
-     showSearchProgress('Loading AI model '+(i+1)+' of 3', 'Downloading '+job.label+' from the same model directory used by the Studio Admin.');
-     if(job.net.isLoaded){continue;}
-     say('Loading '+job.label+' ('+(i+1)+'/3)...');
-     await withTimeout(job.net.loadFromUri(MODEL),90000,job.label+' did not load within 90 seconds. Check the CDN connection and retry.');
-    }
-    if(faceapi.tf&&typeof faceapi.tf.ready==='function'){
-     showSearchProgress('Starting AI engine','All model files downloaded. Starting the phone AI engine...');
-     await withTimeout(faceapi.tf.ready(),20000,'The phone AI engine did not finish starting. Close other browser tabs and retry.');
-    }
-    return {backend:faceapi.tf&&faceapi.tf.getBackend?faceapi.tf.getBackend():'browser default'};
-   })();
-   try{return await libraryLoadPromise;}catch(error){libraryLoadPromise=null;throw error;}
-  }
-$('retryBtn').addEventListener('click',()=>{if(pageLoadPromise)return;load().catch(error=>console.error('[AlbumStudio PRO] Retry failed:',error));});
+ const loadedModels={ssd:false,landmarks:false,recognition:false};
+ let libraryLoadPromise=null,pageLoadPromise=null,faceApiLibraryPromise=null;let galleryOffset=0,galleryTotal=0,galleryHasMore=false,galleryLoading=false;
+ function say(t){$('status').textContent=t;}
+ function selectedFile(){return selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0])||null;}
+ function syncFindButton(){
+  const button=$('findBtn');if(!button)return;
+  const hasFile=!!selectedFile();
+  button.disabled=!(ready&&hasFile&&!searchBusy);
+  button.textContent=searchBusy?'Searching your photos...':(!ready?'Preparing AI Search...':'Find My Photos');
+ }
+ function showSearchProgress(title,detail,done=false){
+  const panel=$('searchProgress');if(!panel)return;
+  $('searchProgressTitle').textContent=title||'Please wait';
+  $('searchProgressDetail').textContent=detail||'';
+  panel.classList.remove('hidden');panel.classList.toggle('done',!!done);
+ }
+ function hideSearchProgress(){const panel=$('searchProgress');if(panel){panel.classList.add('hidden');panel.classList.remove('done');}}
+ function withTimeout(promise,ms,message){
+  let timer;const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);});
+  return Promise.race([promise,timeout]).finally(()=>clearTimeout(timer));
+ }
+ async function fetchTimed(url,options={},timeoutMs=12000){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+   const response=await fetch(url,{cache:'no-store',...options,signal:controller.signal});
+   return response;
+  }catch(error){
+   if(error&&error.name==='AbortError')throw new Error('The server did not respond within '+Math.round(timeoutMs/1000)+' seconds. Please check the network and try again.');
+   throw error;
+  }finally{clearTimeout(timer);}
+ }
+ async function ensureFaceApiLibrary(){
+  if(window.faceapi&&window.faceapi.nets)return;
+  if(faceApiLibraryPromise)return faceApiLibraryPromise;
+  faceApiLibraryPromise=(async()=>{
+   showSearchProgress('Preparing AlbumStudio AI','Loading FaceAPI 1.7.15 only because you selected AI Face Match. All Photos works without this download.');
+   await withTimeout(new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js';script.async=true;
+    script.onload=()=>window.faceapi&&window.faceapi.nets?resolve():reject(new Error('FaceAPI loaded but its AI engine did not initialise.'));
+    script.onerror=()=>reject(new Error('Could not download FaceAPI from cdn.jsdelivr.net. Use View All Photos while the studio checks the network.'));
+    document.head.appendChild(script);
+   }),90000,'FaceAPI library download timed out after 90 seconds. You can still use View All Photos.');
+  })();
+  try{return await faceApiLibraryPromise;}catch(error){faceApiLibraryPromise=null;throw error;}
+ }
+ async function loadFaceModels(){
+  await ensureFaceApiLibrary();
+  if(libraryLoadPromise)return libraryLoadPromise;
+  libraryLoadPromise=(async()=>{
+   const jobs=[
+    {label:'face detector',net:faceapi.nets.ssdMobilenetv1},
+    {label:'face landmark model',net:faceapi.nets.faceLandmark68Net},
+    {label:'face recognition model',net:faceapi.nets.faceRecognitionNet}
+   ];
+   for(let i=0;i<jobs.length;i++){
+    const job=jobs[i];
+    showSearchProgress('Loading AI model '+(i+1)+' of 3','Downloading '+job.label+' from the same model directory used by Studio Admin.');
+    if(job.net.isLoaded)continue;
+    await withTimeout(job.net.loadFromUri(MODEL),90000,job.label+' did not load within 90 seconds. Check the CDN connection and retry.');
+   }
+   if(faceapi.tf&&typeof faceapi.tf.ready==='function'){
+    showSearchProgress('Starting AI engine','All model files downloaded. Starting the phone AI engine...');
+    await withTimeout(faceapi.tf.ready(),20000,'The phone AI engine did not finish starting. Close other browser tabs and retry.');
+   }
+   return {backend:faceapi.tf&&faceapi.tf.getBackend?faceapi.tf.getBackend():'browser default'};
+  })();
+  try{return await libraryLoadPromise;}catch(error){libraryLoadPromise=null;throw error;}
+ }
  async function api(url,options={}){
   const timeoutMs=Number(options.timeoutMs||15000),fetchOptions={...options};delete fetchOptions.timeoutMs;
   const r=await fetchTimed(url,fetchOptions,timeoutMs);let d;
@@ -239,6 +291,62 @@ $('retryBtn').addEventListener('click',()=>{if(pageLoadPromise)return;load().cat
  $('cameraFallback').addEventListener('change',()=>{const file=$('cameraFallback').files&&$('cameraFallback').files[0];if(file){$('selfie').value='';setSelectedSelfie(file,'Phone camera photo');stopCamera();}});
  window.addEventListener('pagehide',()=>{stopCamera();if(studioLogo){try{studioLogo.close();}catch(_){}}if(studioLogoUrl)URL.revokeObjectURL(studioLogoUrl);});
 
+ const PAGE_SIZE=30;
+ function setGalleryStatus(message){$('galleryStatus').textContent=message;}
+ function galleryPhotoUrl(file){return API+'?action=photo&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&file='+encodeURIComponent(file);}
+ function renderGalleryPhoto(item){
+  const card=document.createElement('article');card.className='gallery-card';
+  const visual=document.createElement('div');visual.className='photo-visual';
+  const img=document.createElement('img');img.className='photo-image';img.loading='lazy';img.decoding='async';img.alt=item.name||'Wedding photo';img.src=galleryPhotoUrl(item.file);
+  img.onerror=()=>{img.alt='Photo could not be loaded. Tap Refresh or contact the studio.';img.style.opacity='.35';};
+  visual.append(img);
+  if(studioLogoUrl){const wm=document.createElement('img');wm.className='photo-watermark';wm.src=studioLogoUrl;wm.alt='Studio watermark';visual.append(wm);}
+  else{const wm=document.createElement('span');wm.className='photo-watermark-text';wm.textContent='AlbumStudio PRO';visual.append(wm);}
+  const name=document.createElement('div');name.className='gallery-name';name.textContent=item.name||'Wedding Photo';name.title=item.name||'';
+  const open=document.createElement('a');open.href=galleryPhotoUrl(item.file);open.target='_blank';open.rel='noopener';open.textContent='View Original Photo';
+  const download=document.createElement('button');download.type='button';download.className='btn download-btn';download.textContent=studioLogo?'⬇ Download with Studio Logo':'⬇ Download with Studio Mark';download.addEventListener('click',()=>downloadBrandedPhoto(item,download));
+  card.append(visual,name,open,download);$('allPhotosGrid').append(card);
+ }
+ async function loadGallery(reset=false){
+  if(galleryLoading)return;
+  if(reset){galleryOffset=0;galleryTotal=0;galleryHasMore=false;$('allPhotosGrid').innerHTML='';$('loadMorePhotosBtn').classList.add('hidden');}
+  galleryLoading=true;$('refreshGalleryBtn').disabled=true;$('loadMorePhotosBtn').disabled=true;
+  setGalleryStatus(reset?'Loading the latest wedding photos…':'Loading more wedding photos…');
+  try{
+   const url=API+'?action=list_photos&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&offset='+galleryOffset+'&limit='+PAGE_SIZE;
+   const data=await api(url,{timeoutMs:30000});
+   galleryTotal=Number(data.total||0);galleryHasMore=!!data.has_more;galleryOffset=Number(data.next_offset||galleryOffset);
+   (data.photos||[]).forEach(renderGalleryPhoto);
+   $('galleryCount').textContent=galleryTotal.toLocaleString()+' PHOTOS IN ALBUM';
+   if(!galleryTotal){setGalleryStatus('No active photos are available yet. Please ask the studio to upload wedding photos.');}
+   else{setGalleryStatus('Showing '+Math.min(galleryOffset,galleryTotal)+' of '+galleryTotal+' photos. Use Refresh Photos to see newly uploaded pictures.');}
+   $('loadMorePhotosBtn').classList.toggle('hidden',!galleryHasMore);
+  }catch(error){
+   setGalleryStatus('Could not load the photo gallery: '+(error&&error.message?error.message:String(error))+' Please tap Refresh Photos.');
+   $('loadMorePhotosBtn').classList.toggle('hidden',galleryOffset===0);
+  }finally{
+   galleryLoading=false;$('refreshGalleryBtn').disabled=false;$('loadMorePhotosBtn').disabled=false;$('loadMorePhotosBtn').textContent='Load More Photos';
+  }
+ }
+ async function ensureFaceModels(){
+  if(ready)return true;
+  if(!info)throw new Error('The wedding album has not finished loading.');
+  if(Number(info.face_count||0)<1){showSearchProgress('AI Face Match is not ready','The album contains photos but no saved face descriptors. Please use View All Photos or ask the studio to re-process the uploaded photos.',true);$('retryBtn').classList.add('hidden');return false;}
+  $('retryBtn').classList.add('hidden');syncFindButton();
+  try{
+   showSearchProgress('Preparing AI Face Match','Loading the same FaceAPI and models used by Studio Admin.');
+   const aiSetup=await loadFaceModels();ready=true;syncFindButton();hideSearchProgress();
+   say(`${info.photo_count} wedding photos and ${info.face_count} face records are ready. AI engine: ${aiSetup.backend}. Take or choose a selfie.`);
+   if(selectedFile())say('AI is ready. Your selfie is already selected — tap Find My Photos.');
+   return true;
+  }catch(error){
+   ready=false;syncFindButton();const message=error&&error.message?error.message:String(error);
+   showSearchProgress('AI Face Match could not start',message+' You can still use View All Photos.',true);
+   say('AI Face Match could not start: '+message+' You can still browse all wedding photos.');
+   $('retryBtn').classList.remove('hidden');return false;
+  }
+ }
+
  async function loadStudioBranding(){
   const brand=$('studioBrandLogo'),fallback=$('brandFallback');
   brand.classList.add('hidden');fallback.classList.remove('hidden');
@@ -257,6 +365,10 @@ $('retryBtn').addEventListener('click',()=>{if(pageLoadPromise)return;load().cat
    brand.onload=()=>{brand.classList.remove('hidden');fallback.classList.add('hidden');};
    brand.onerror=()=>{brand.classList.add('hidden');fallback.classList.remove('hidden');};
    brand.src=studioLogoUrl;
+   // If the guest opened All Photos before the logo finished loading, update existing tiles too.
+   document.querySelectorAll('#allPhotosGrid .photo-watermark-text').forEach(oldMark=>{
+    const mark=document.createElement('img');mark.className='photo-watermark';mark.src=studioLogoUrl;mark.alt='Studio watermark';oldMark.replaceWith(mark);
+   });
    return true;
   }catch(error){console.warn('[AlbumStudio PRO] Studio logo could not be loaded:',error);brand.classList.add('hidden');fallback.classList.remove('hidden');return false;}
  }
@@ -294,34 +406,37 @@ $('retryBtn').addEventListener('click',()=>{if(pageLoadPromise)return;load().cat
  async function load(){
   if(pageLoadPromise)return pageLoadPromise;
   pageLoadPromise=(async()=>{
-  const retry=$('retryBtn');retry.classList.add('hidden');
-  try{
-   if(!/^[a-f0-9]{24}$/.test(id)||!/^([a-f0-9]{64})$/.test(key))throw new Error('This QR link is invalid. Scan a new QR code.');
-   say('Connecting to your wedding gallery...');
-   showSearchProgress('Connecting to your wedding gallery','Checking the secure album link and loading its details.');
-   info=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key),{timeoutMs:15000});
-   $('albumTitle').textContent=info.title||'Find Your Wedding Photos';
-   $('heroAlbumTitle').textContent=info.title||'Wedding Memories';
-   if(Number(info.photo_count||0)<1)throw new Error('This wedding gallery has no active photos yet. Please ask the studio to finish uploading the photos.');
-   if(Number(info.face_count||0)<1)throw new Error('The album has photos, but no face data was saved for matching. The studio must re-process or re-upload the wedding photos with AI enabled.');
-   // Logo loading must never block Face AI startup. Use the AS fallback immediately.
-   loadStudioBranding().catch(error=>console.warn('[AlbumStudio PRO] Logo loading issue:',error));
-   showSearchProgress('Loading AI face engine','The pinned FaceAPI 1.7.15 library and model weights are being served from your website server cache.');
-   say('Loading the same AI engine used by the Studio Admin. This first setup is cached on your website server.');
-   const aiSetup=await loadFaceModels();
-   ready=true;syncFindButton();hideSearchProgress();retry.classList.add('hidden');
-   say(`${info.photo_count} wedding photos and ${info.face_count} face records are ready. AI engine: ${aiSetup.backend}. Take or choose a selfie.`);
-   if(selectedFile())say('AI is ready. Your selfie is already selected — tap Find My Photos.');
-  }catch(error){
-   ready=false;syncFindButton();
-   const message=error&&error.message?error.message:String(error);
-   showSearchProgress('Gallery could not be prepared',message+' Your selfie remains on this phone; you do not need to take it again.',true);
-   say('Could not prepare Face Match: '+message);
-   retry.classList.remove('hidden');
-  }
+   try{
+    if(!/^[a-f0-9]{24}$/.test(id)||!/^([a-f0-9]{64})$/.test(key))throw new Error('This QR link is invalid. Scan a valid wedding QR code.');
+    say('Connecting to your wedding gallery...');
+    info=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key),{timeoutMs:15000});
+    $('albumTitle').textContent=info.title||'Find Your Wedding Photos';
+    $('heroAlbumTitle').textContent=info.title||'Wedding Memories';
+    // Branding loads in the background and never blocks photo browsing.
+    loadStudioBranding().catch(error=>console.warn('[AlbumStudio PRO] Logo loading issue:',error));
+    $('modePanel').classList.remove('hidden');
+    say(`${Number(info.photo_count||0).toLocaleString()} wedding photos are available. Choose AI Face Match or View All Photos.`);
+   }catch(error){
+    const message=error&&error.message?error.message:String(error);
+    say('Could not open this wedding gallery: '+message);
+    setGalleryStatus('Gallery connection failed: '+message);
+    $('modePanel').classList.remove('hidden');
+   }
   })();
   try{return await pageLoadPromise;}finally{pageLoadPromise=null;}
  }
+ $('openFaceModeBtn').addEventListener('click',async()=>{
+  $('allPhotosPanel').classList.add('hidden');$('faceModePanel').classList.remove('hidden');
+  $('faceModePanel').scrollIntoView({behavior:'smooth',block:'start'});
+  if(info)await ensureFaceModels();
+ });
+ $('openAllPhotosBtn').addEventListener('click',async()=>{
+  $('faceModePanel').classList.add('hidden');$('allPhotosPanel').classList.remove('hidden');
+  $('allPhotosPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  if(!galleryTotal||!$('allPhotosGrid').children.length)await loadGallery(true);
+ });
+ $('refreshGalleryBtn').addEventListener('click',()=>loadGallery(true));
+ $('loadMorePhotosBtn').addEventListener('click',()=>loadGallery(false));
  $('selfie').addEventListener('change',()=>{const file=$('selfie').files&&$('selfie').files[0];if(file)setSelectedSelfie(file,'Gallery photo');});
  $('findBtn').addEventListener('click',async()=>{
   const file=selectedFile();
