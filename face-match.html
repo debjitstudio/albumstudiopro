@@ -78,8 +78,11 @@
  const API='https://addguru.xyz/albumstudio/face-match-api.php';
  // Admin and Customer now use the same exact pinned FaceAPI version (1.7.15).
  // The PHP endpoint caches assets on the hosting server; phones do not fetch CDNs.
- const FACE_API_URL=API+'?action=model_asset&path=dist%2Fface-api.js&v=20261207final1';
- const MODEL_BASE=API+'?action=model_asset&path=model';
+ // Use a single query parameter for model assets. This is robust against URL
+ // encoders that mistakenly turn query separators (&) into %26.
+ function modelEndpoint(relative){return API+'?model_asset='+encodeURIComponent(relative);}
+ const FACE_API_URL=modelEndpoint('dist/face-api.js');
+ const MODEL_BASE=modelEndpoint('model');
  const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
  const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='';
  const loadedModels={ssd:false,landmarks:false,recognition:false};
@@ -149,7 +152,7 @@
   }
   throw new Error('This phone could not start TensorFlow. '+errors.join(' | '));
  }
- function modelAssetUrl(relative){return API+'?action=model_asset&path='+encodeURIComponent(relative);}
+ function modelAssetUrl(relative){return modelEndpoint(relative);}
  async function fetchModelAsset(relative,timeoutMs=150000){
   const response=await fetchTimed(modelAssetUrl(relative),{cache:'force-cache'},timeoutMs);
   if(!response.ok){
