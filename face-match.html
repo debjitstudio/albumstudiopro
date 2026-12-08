@@ -41,16 +41,43 @@
 .gallery-card .photo-watermark-text{position:absolute;right:7px;bottom:7px;padding:6px 8px;border:1px solid #f7d58c;border-radius:7px;background:#190f2de8;color:#fff2c8;font-size:8px;font-weight:900;box-shadow:0 2px 10px #0007}
 .gallery-card .download-btn{margin-top:3px;padding:10px 8px;font-size:10px;border-radius:9px;background:linear-gradient(100deg,#078f79,#13a5a5)}
 .gallery-load-more{margin-top:13px}
+
+.studio-ad-shell{display:none;position:relative;margin:0 0 14px;padding:3px;border-radius:18px;background:linear-gradient(100deg,#ff315f,#ffcf4a,#32f58a,#29d5ff,#9a4dff,#ff315f);background-size:300% 300%;animation:studioRgb 7s linear infinite;box-shadow:0 8px 28px #0007}
+@keyframes studioRgb{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.studio-ad-inner{overflow:hidden;border-radius:15px;background:linear-gradient(135deg,#10172b,#17132e);border:1px solid #ffffff25}
+.studio-ad-media{display:none;width:100%;max-height:260px;object-fit:contain;background:#050914;vertical-align:middle}
+.studio-ad-video{width:100%;max-height:260px;display:none;background:#050914;object-fit:contain}
+.studio-ad-controls{display:flex;justify-content:flex-end;gap:7px;padding:6px 9px 0}
+.studio-ad-sound{border:1px solid #ffffff44;background:#ffffff17;color:#fff;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800}
+.studio-ad-ticker{overflow:hidden;white-space:nowrap;padding:10px 0;background:linear-gradient(90deg,#11152a,#202348,#11152a);border-top:1px solid #ffffff1c}
+.studio-ad-ticker-track{display:inline-flex;align-items:center;gap:42px;min-width:max-content;animation:studioMarquee 20s linear infinite;padding-left:100%;color:#fff4cd;font-size:12px;font-weight:900;letter-spacing:.4px;text-shadow:0 1px 8px #ff56c7aa}
+.studio-ad-ticker-track span{display:inline-block}
+@keyframes studioMarquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
 @media(max-width:420px){.mode-options{gap:7px}.mode-option{padding:11px;min-height:120px}.gallery-toolbar .btn{flex:1}.gallery-card .photo-watermark{width:62px;height:35px}}
+.photo-couple-watermark{position:absolute;left:50%;top:50%;width:112%;transform:translate(-50%,-50%) rotate(-18deg);text-align:center;pointer-events:none;z-index:2;color:rgba(255,255,255,.40);font-size:clamp(11px,2.6vw,18px);font-weight:950;letter-spacing:.04em;text-shadow:0 2px 5px rgba(0,0,0,.68);white-space:normal;line-height:1.15;overflow-wrap:anywhere}
+.view-watermarked-btn{display:block;width:100%;border:1px solid #8c79c9;background:linear-gradient(100deg,#45327b,#275e91);color:#fff;border-radius:9px;padding:10px 8px;margin-top:7px;font-size:10px;font-weight:900;cursor:pointer}
+.watermark-view-modal{position:fixed;inset:0;z-index:10050;background:rgba(3,7,18,.96);display:none;align-items:center;justify-content:center;padding:14px}
+.watermark-view-modal.open{display:flex}
+.watermark-view-card{width:min(100%,1000px);max-height:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
+.watermark-view-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-size:13px;font-weight:850}
+.watermark-view-close{width:auto;padding:9px 14px;border:1px solid #ffffff55;border-radius:9px;background:#24354a;color:#fff;font-weight:850}
+.watermark-view-stage{position:relative;display:inline-block;max-width:100%;max-height:calc(100vh - 120px);line-height:0;overflow:hidden;border-radius:10px;background:#090d16;box-shadow:0 15px 55px #000b}
+.watermark-view-stage img#watermarkViewImage{display:block;max-width:min(94vw,1000px);max-height:calc(100vh - 135px);width:auto;height:auto;object-fit:contain}
+.watermark-view-stage .photo-couple-watermark{font-size:clamp(18px,4vw,42px);width:112%;}
+.watermark-view-logo{position:absolute;right:2.4%;bottom:2.4%;width:21%;max-width:190px;max-height:18%;object-fit:contain;padding:5px;background:rgba(255,255,255,.88);border:1px solid rgba(255,225,155,.9);border-radius:9px;box-shadow:0 3px 14px #0009;z-index:3;line-height:normal}
+.watermark-view-brand-fallback{position:absolute;right:2.4%;bottom:2.4%;padding:8px 10px;background:rgba(12,18,37,.92);border:1px solid #f7d58c;border-radius:8px;color:#fff2c8;font-size:11px;font-weight:950;z-index:3;line-height:normal}
+@media(max-width:420px){.photo-couple-watermark{font-size:11px}.watermark-view-stage img#watermarkViewImage{max-width:96vw;max-height:calc(100vh - 110px)}.watermark-view-stage .photo-couple-watermark{font-size:clamp(16px,5vw,24px)}}
 
 @media(max-width:420px){.wrap{padding:13px 11px 32px}.hero{padding:18px 15px;border-radius:19px}.hero-main{grid-template-columns:1fr 112px}.couple-art{max-width:112px}.hero h1{font-size:25px}.card{padding:15px;border-radius:17px}.grid{gap:8px}.photo-watermark{width:62px;height:35px}.camera-actions{gap:7px}}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head><body><main class="wrap">
 <div class="brand"><div class="brand-mark"><span id="brandFallback">AS</span><img class="brand-logo hidden" id="studioBrandLogo" alt="Studio logo"></div><div class="brand-copy"><strong>AlbumStudio PRO</strong><small>Studio Wedding Photo Gallery</small></div></div>
+<section id="studioAdPanel" class="studio-ad-shell" aria-label="Studio advertisement"><div class="studio-ad-inner"><img id="studioAdImage" class="studio-ad-media" alt="Studio advertisement"><video id="studioAdVideo" class="studio-ad-video" playsinline muted loop autoplay preload="metadata"></video><div id="studioAdControls" class="studio-ad-controls hidden"><button id="studioAdSoundBtn" type="button" class="studio-ad-sound">🔇 Tap for sound</button></div><div id="studioAdTicker" class="studio-ad-ticker hidden"><div id="studioAdTickerTrack" class="studio-ad-ticker-track"></div></div></div></section>
 <section class="hero" aria-label="Wedding gallery banner">
  <div class="hero-top"><span class="hero-kicker">✦ WEDDING MEMORIES ✦</span><span class="hero-stamp">A DAY TO REMEMBER</span></div>
- <div class="hero-main"><div><h1 id="heroAlbumTitle">Wedding Memories</h1><p>Every beautiful moment, together in one place. Find your photographs with a quick selfie and save your favourite memories.</p><div class="hero-note">♥ &nbsp; Bride &amp; Groom Wedding Gallery</div></div>
+ <div class="hero-main"><div><h1 id="heroAlbumTitle">Wedding Memories</h1><p>Every beautiful moment, together in one place. Find your photographs with a quick selfie and save your favourite memories.</p><div class="hero-note">♥ &nbsp; Bride &amp; Groom Wedding Gallery</div><div id="heroCoupleNames" class="hero-note hidden" style="margin-left:6px;background:linear-gradient(90deg,#fff0bd,#ffd0e1)"></div></div>
  <svg class="couple-art" viewBox="0 0 220 230" role="img" aria-label="Decorative bride and groom illustration">
   <defs><linearGradient id="goldFill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0c1"/><stop offset="1" stop-color="#e8a94c"/></linearGradient><linearGradient id="dressFill" x1="0" x2="1"><stop stop-color="#fff6e9"/><stop offset="1" stop-color="#f7bad0"/></linearGradient></defs>
   <circle cx="110" cy="104" r="96" fill="#fff1d0" opacity=".12" stroke="#ffe8b3" stroke-opacity=".7" stroke-width="1.5"/>
@@ -110,6 +137,16 @@
  <button type="button" id="loadMorePhotosBtn" class="btn gallery-load-more hidden">Load More Photos</button>
 </section>
 
+<div id="watermarkViewModal" class="watermark-view-modal" role="dialog" aria-modal="true" aria-label="Watermarked wedding photo viewer">
+ <div class="watermark-view-card">
+  <div class="watermark-view-head"><span id="watermarkViewTitle">Wedding Photo</span><button type="button" class="watermark-view-close" id="watermarkViewClose">Close ✕</button></div>
+  <div class="watermark-view-stage">
+   <img id="watermarkViewImage" alt="Watermarked wedding photo">
+  </div>
+  <div id="watermarkViewStatus" class="muted">Preparing your watermarked photo…</div>
+  <div class="muted">Studio logo and couple-name watermark are embedded in this preview.</div>
+ </div>
+</div>
 <div class="smallprint">Made with ♥ by AlbumStudio PRO · AI matches are suggestions; please review your photos.</div>
 </main>
 <script>
@@ -119,10 +156,36 @@
  // Match the Studio Admin's known FaceAPI build and model directory exactly.
  const MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model';
  const p=new URLSearchParams(location.search),id=p.get('id')||'',key=p.get('key')||'';
- const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='';
+ const $=x=>document.getElementById(x);let info=null,ready=false,searchBusy=false,selectedSelfie=null,cameraStream=null,studioLogo=null,studioLogoUrl='',watermarkViewUrl='';
  const loadedModels={ssd:false,landmarks:false,recognition:false};
  let libraryLoadPromise=null,pageLoadPromise=null,faceApiLibraryPromise=null;let galleryOffset=0,galleryTotal=0,galleryHasMore=false,galleryLoading=false;
  function say(t){$('status').textContent=t;}
+ function coupleWatermarkText(){
+  const bride=String(info&&info.bride_name||'').trim(),groom=String(info&&info.groom_name||'').trim();
+  if(bride&&groom)return bride+' ♥ '+groom;
+  if(bride)return bride;
+  if(groom)return groom;
+  return 'Wedding Memories';
+ }
+ function addCoupleWatermark(parent){
+  const mark=document.createElement('div');mark.className='photo-couple-watermark';mark.textContent=coupleWatermarkText();parent.append(mark);return mark;
+ }
+ async function openWatermarkedView(item){
+  const modal=$('watermarkViewModal'),img=$('watermarkViewImage'),status=$('watermarkViewStatus');
+  if(watermarkViewUrl){URL.revokeObjectURL(watermarkViewUrl);watermarkViewUrl='';}
+  img.removeAttribute('src');$('watermarkViewTitle').textContent=item.name||'Wedding Photo';
+  status.textContent='Preparing the same Studio Logo and 40% couple-name watermark used by Download…';status.classList.remove('hidden');
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  try{
+   if(info&&info.has_logo&&!studioLogo)await loadStudioBranding();
+   const brandedBlob=await makeWatermarkedPhotoBlob(item);
+   watermarkViewUrl=URL.createObjectURL(brandedBlob);img.src=watermarkViewUrl;img.alt='Watermarked wedding photo';status.classList.add('hidden');
+  }catch(error){status.textContent='Could not prepare the watermarked preview: '+(error&&error.message?error.message:String(error));}
+ }
+ function closeWatermarkedView(){const modal=$('watermarkViewModal');if(!modal)return;modal.classList.remove('open');document.body.style.overflow='';$('watermarkViewImage').removeAttribute('src');if(watermarkViewUrl){URL.revokeObjectURL(watermarkViewUrl);watermarkViewUrl='';}$('watermarkViewStatus').classList.remove('hidden');}
+ $('watermarkViewClose').addEventListener('click',closeWatermarkedView);
+ $('watermarkViewModal').addEventListener('click',event=>{if(event.target===$('watermarkViewModal'))closeWatermarkedView();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeWatermarkedView();});
  function selectedFile(){return selectedSelfie||($('selfie').files&&$('selfie').files[0])||($('cameraFallback').files&&$('cameraFallback').files[0])||null;}
  function syncFindButton(){
   const button=$('findBtn');if(!button)return;
@@ -289,10 +352,38 @@
  $('nativeCameraBtn').addEventListener('click',()=>$('cameraFallback').click());
  $('selfie').addEventListener('change',()=>{const file=$('selfie').files&&$('selfie').files[0];if(file){selectedSelfie=file;setSelectedSelfie(file,'Gallery photo');}});
  $('cameraFallback').addEventListener('change',()=>{const file=$('cameraFallback').files&&$('cameraFallback').files[0];if(file){$('selfie').value='';setSelectedSelfie(file,'Phone camera photo');stopCamera();}});
- window.addEventListener('pagehide',()=>{stopCamera();if(studioLogo){try{studioLogo.close();}catch(_){}}if(studioLogoUrl)URL.revokeObjectURL(studioLogoUrl);});
+ window.addEventListener('pagehide',()=>{stopCamera();if(adPollTimer)clearInterval(adPollTimer);stopStudioAdMedia();if(studioLogo){try{studioLogo.close();}catch(_){}}if(studioLogoUrl)URL.revokeObjectURL(studioLogoUrl);if(watermarkViewUrl)URL.revokeObjectURL(watermarkViewUrl);});
 
  const PAGE_SIZE=30;
  function setGalleryStatus(message){$('galleryStatus').textContent=message;}
+
+ let adVersionSeen=-1,adPollTimer=null,adMediaUrlSeen='';
+ function stopStudioAdMedia(){const video=$('studioAdVideo'),image=$('studioAdImage');video.pause();video.removeAttribute('src');video.load();video.style.display='none';image.removeAttribute('src');image.style.display='none';$('studioAdControls').classList.add('hidden');adMediaUrlSeen='';}
+ function updateStudioAd(infoData){
+  if(!infoData)return;
+  const panel=$('studioAdPanel'),text=String(infoData.ad_text||'').trim(),url=infoData.ad_media_url?new URL(infoData.ad_media_url,API).href:'';
+  const version=Number(infoData.ad_version||0);
+  if(version!==adVersionSeen||url!==adMediaUrlSeen){stopStudioAdMedia();adVersionSeen=version;adMediaUrlSeen=url;
+   if(url){const versioned=url+(url.includes('?')?'&':'?')+'cache='+version;
+    if(infoData.ad_type==='video'){
+     const video=$('studioAdVideo');video.src=versioned;video.style.display='block';$('studioAdControls').classList.remove('hidden');video.play().catch(()=>{});
+    }else{const image=$('studioAdImage');image.src=versioned;image.style.display='block';image.onerror=()=>{image.style.display='none';};}
+   }
+  }
+  const ticker=$('studioAdTicker'),track=$('studioAdTickerTrack');
+  track.innerHTML='';
+  if(text){ticker.classList.remove('hidden');for(let i=0;i<3;i++){const span=document.createElement('span');span.textContent='✦  '+text+'  ✦';track.append(span);}}
+  else ticker.classList.add('hidden');
+  const hasMedia=!!url;const hasText=!!text;
+  panel.style.display=(hasMedia||hasText)?'block':'none';
+ }
+ $('studioAdSoundBtn').addEventListener('click',()=>{const video=$('studioAdVideo');video.muted=!video.muted;$('studioAdSoundBtn').textContent=video.muted?'🔇 Tap for sound':'🔊 Sound on';if(!video.paused)video.play().catch(()=>{});});
+ async function refreshStudioAd(){
+  if(!id||!key||document.visibilityState==='hidden')return;
+  try{const latest=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&ad_poll=1',{timeoutMs:12000});if(Number(latest.ad_version||0)!==adVersionSeen)updateStudioAd(latest);}
+  catch(error){console.warn('[AlbumStudio PRO] Ad refresh failed:',error);}
+ }
+
  function galleryPhotoUrl(file){return API+'?action=photo&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&file='+encodeURIComponent(file);}
  function renderGalleryPhoto(item){
   const card=document.createElement('article');card.className='gallery-card';
@@ -302,9 +393,10 @@
   visual.append(img);
   if(studioLogoUrl){const wm=document.createElement('img');wm.className='photo-watermark';wm.src=studioLogoUrl;wm.alt='Studio watermark';visual.append(wm);}
   else{const wm=document.createElement('span');wm.className='photo-watermark-text';wm.textContent='AlbumStudio PRO';visual.append(wm);}
+  addCoupleWatermark(visual);
   const name=document.createElement('div');name.className='gallery-name';name.textContent=item.name||'Wedding Photo';name.title=item.name||'';
-  const open=document.createElement('a');open.href=galleryPhotoUrl(item.file);open.target='_blank';open.rel='noopener';open.textContent='View Original Photo';
-  const download=document.createElement('button');download.type='button';download.className='btn download-btn';download.textContent=studioLogo?'⬇ Download with Studio Logo':'⬇ Download with Studio Mark';download.addEventListener('click',()=>downloadBrandedPhoto(item,download));
+  const open=document.createElement('button');open.type='button';open.className='view-watermarked-btn';open.textContent='👁 View Watermarked Photo';open.addEventListener('click',()=>openWatermarkedView(item));
+  const download=document.createElement('button');download.type='button';download.className='btn download-btn';download.textContent='⬇ Download Watermarked Photo';download.addEventListener('click',()=>downloadBrandedPhoto(item,download));
   card.append(visual,name,open,download);$('allPhotosGrid').append(card);
  }
  async function loadGallery(reset=false){
@@ -366,40 +458,62 @@
    brand.onerror=()=>{brand.classList.add('hidden');fallback.classList.remove('hidden');};
    brand.src=studioLogoUrl;
    // If the guest opened All Photos before the logo finished loading, update existing tiles too.
-   document.querySelectorAll('#allPhotosGrid .photo-watermark-text').forEach(oldMark=>{
+   document.querySelectorAll('#allPhotosGrid .photo-watermark-text, #results .photo-watermark-text').forEach(oldMark=>{
     const mark=document.createElement('img');mark.className='photo-watermark';mark.src=studioLogoUrl;mark.alt='Studio watermark';oldMark.replaceWith(mark);
    });
+   const viewLogo=$('watermarkViewLogo'),viewFallback=$('watermarkViewBrandFallback');
+   if(viewLogo&&viewFallback){viewLogo.src=studioLogoUrl;viewLogo.classList.remove('hidden');viewFallback.classList.add('hidden');}
    return true;
   }catch(error){console.warn('[AlbumStudio PRO] Studio logo could not be loaded:',error);brand.classList.add('hidden');fallback.classList.remove('hidden');return false;}
  }
 
  function safeFileName(value){return String(value||'Wedding_Photo').split('/').pop().replace(/\.[^.]+$/,'').replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'Wedding_Photo';}
- async function downloadBrandedPhoto(item,button){
-  const old=button.textContent;button.disabled=true;button.textContent='Preparing branded photo...';
+ function drawCoupleNamesOnCanvas(ctx,width,height){
+  const text=coupleWatermarkText();
+  const base=Math.max(24,Math.round(Math.min(width,height)*0.060));
+  ctx.save();ctx.translate(width/2,height/2);ctx.rotate(-Math.PI/12);
+  let fontSize=base;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='950 '+fontSize+'px \"Noto Sans Bengali\", \"Nirmala UI\", Arial, sans-serif';
+  const maxWidth=width*0.90;while(ctx.measureText(text).width>maxWidth&&fontSize>18){fontSize-=2;ctx.font='950 '+fontSize+'px \"Noto Sans Bengali\", \"Nirmala UI\", Arial, sans-serif';}
+  ctx.globalAlpha=0.40;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=Math.max(2,fontSize*.07);ctx.strokeText(text,0,0,maxWidth);ctx.fillStyle='#ffffff';ctx.fillText(text,0,0,maxWidth);ctx.restore();
+ }
+ function drawStudioLogoOnCanvas(ctx,width,height){
+  const pad=Math.max(18,Math.round(width*.022));
+  if(studioLogo){
+   const maxW=Math.round(width*.23),maxH=Math.round(height*.15),scale=Math.min(maxW/studioLogo.width,maxH/studioLogo.height);
+   const logoW=studioLogo.width*scale,logoH=studioLogo.height*scale,badgePad=Math.max(10,Math.round(width*.010));
+   const badgeW=logoW+badgePad*2,badgeH=logoH+badgePad*2,x=width-pad-badgeW,y=height-pad-badgeH;
+   ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=Math.max(8,width*.005);ctx.fillStyle='rgba(255,255,255,.90)';
+   const radius=Math.max(10,width*.010);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+badgeW,y,x+badgeW,y+badgeH,radius);ctx.arcTo(x+badgeW,y+badgeH,x,y+badgeH,radius);ctx.arcTo(x,y+badgeH,x,y,radius);ctx.arcTo(x,y,x+badgeW,y,radius);ctx.closePath();ctx.fill();ctx.restore();
+   ctx.drawImage(studioLogo,x+badgePad,y+badgePad,logoW,logoH);
+  }else{
+   const label='AlbumStudio PRO';const fontSize=Math.max(22,Math.round(width*.021));ctx.save();ctx.font='950 '+fontSize+'px \"Noto Sans Bengali\", \"Nirmala UI\", Arial, sans-serif';
+   const boxPad=Math.max(14,Math.round(width*.012)),boxW=ctx.measureText(label).width+boxPad*2,boxH=fontSize+boxPad*1.5,x=width-boxW-pad,y=height-boxH-pad;
+   ctx.fillStyle='rgba(12,18,37,.91)';ctx.fillRect(x,y,boxW,boxH);ctx.fillStyle='#fff2c8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+boxW/2,y+boxH/2);ctx.restore();
+  }
+ }
+ async function makeWatermarkedPhotoBlob(item){
+  const photoUrl=galleryPhotoUrl(item.file);const response=await fetch(photoUrl,{cache:'no-store'});
+  if(!response.ok)throw new Error('Photo download failed (HTTP '+response.status+').');
+  const blob=await response.blob();if(!blob.type.startsWith('image/'))throw new Error('Server did not return an image.');
+  const source=await createImageBitmap(blob);let canvas=null;
   try{
-   const photoUrl=API+'?action=photo&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key)+'&file='+encodeURIComponent(item.file);
-   const response=await fetch(photoUrl,{cache:'no-store'});if(!response.ok)throw new Error('Photo download failed (HTTP '+response.status+').');
-   const blob=await response.blob();if(!blob.type.startsWith('image/'))throw new Error('Server did not return an image.');
-   const source=await createImageBitmap(blob);const maxSide=4200,scale=Math.min(1,maxSide/Math.max(source.width,source.height));
-   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));
-   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Could not prepare the branded photo.');
+   const maxSide=4200,scale=Math.min(1,maxSide/Math.max(source.width,source.height));
+   canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));
+   const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Could not prepare the watermarked photo.');
    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,canvas.width,canvas.height);
-   if(studioLogo){
-    const pad=Math.round(canvas.width*.022),logoW=Math.round(canvas.width*.22);
-    const logoH=logoW*(studioLogo.height/studioLogo.width),badgePad=Math.max(12,Math.round(canvas.width*.012));
-    const badgeW=logoW+badgePad*2,badgeH=logoH+badgePad*2,x=canvas.width-pad-badgeW,y=canvas.height-pad-badgeH;
-    ctx.save();ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=Math.max(8,canvas.width*.006);ctx.fillStyle='rgba(255,255,255,.93)';
-    const radius=Math.max(10,canvas.width*.012);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+badgeW,y,x+badgeW,y+badgeH,radius);ctx.arcTo(x+badgeW,y+badgeH,x,y+badgeH,radius);ctx.arcTo(x,y+badgeH,x,y,radius);ctx.arcTo(x,y,x+badgeW,y,radius);ctx.closePath();ctx.fill();ctx.restore();
-    ctx.drawImage(studioLogo,x+badgePad,y+badgePad,logoW,logoH);
-   }else{
-    const label='AlbumStudio PRO',fontSize=Math.max(22,Math.round(canvas.width*.022));ctx.save();ctx.font='900 '+fontSize+'px Arial';
-    const pad=Math.max(18,Math.round(canvas.width*.018)),w=ctx.measureText(label).width+pad*2,h=fontSize+pad*1.4,x=canvas.width-w-Math.round(canvas.width*.02),y=canvas.height-h-Math.round(canvas.width*.02);
-    ctx.fillStyle='rgba(12,18,37,.82)';ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(label,x+pad,y+h/2);ctx.restore();
-   }
-   const brandedBlob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not encode the branded photo.')),'image/jpeg',.94));
-   const outUrl=URL.createObjectURL(brandedBlob),a=document.createElement('a');a.href=outUrl;a.download=safeFileName(item.file)+'_AlbumStudio.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(outUrl),5000);
-   source.close();canvas.width=1;canvas.height=1;button.textContent='✓ Downloaded with Studio Logo';
-  }catch(error){alert('Could not create the logo-branded download: '+error.message+'\nPlease check that the photo and logo API allow secure cross-origin access.');button.textContent=old;}
+   drawCoupleNamesOnCanvas(ctx,canvas.width,canvas.height);drawStudioLogoOnCanvas(ctx,canvas.width,canvas.height);
+   return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not encode the watermarked photo.')),'image/jpeg',.94));
+  }finally{try{source.close();}catch(_){}if(canvas){canvas.width=1;canvas.height=1;}}
+ }
+ async function downloadBrandedPhoto(item,button){
+  const old=button.textContent;button.disabled=true;button.textContent='Preparing watermarked photo...';
+  let outUrl='';
+  try{
+   if(info&&info.has_logo&&!studioLogo)await loadStudioBranding();
+   const brandedBlob=await makeWatermarkedPhotoBlob(item);
+   outUrl=URL.createObjectURL(brandedBlob);const a=document.createElement('a');a.href=outUrl;a.download=safeFileName(item.name||item.file)+'_Studio_Watermarked.jpg';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(outUrl),5000);button.textContent='✓ Downloaded with Watermark';
+  }catch(error){alert('Could not create the watermarked download: '+error.message);button.textContent=old;if(outUrl)URL.revokeObjectURL(outUrl);}
   finally{button.disabled=false;}
  }
 
@@ -410,8 +524,11 @@
     if(!/^[a-f0-9]{24}$/.test(id)||!/^([a-f0-9]{64})$/.test(key))throw new Error('This QR link is invalid. Scan a valid wedding QR code.');
     say('Connecting to your wedding gallery...');
     info=await api(API+'?action=info&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key),{timeoutMs:15000});
+    updateStudioAd(info);
+    if(adPollTimer)clearInterval(adPollTimer);adPollTimer=setInterval(refreshStudioAd,30000);
     $('albumTitle').textContent=info.title||'Find Your Wedding Photos';
     $('heroAlbumTitle').textContent=info.title||'Wedding Memories';
+    const coupleLine=[String(info.bride_name||'').trim(),String(info.groom_name||'').trim()].filter(Boolean).join(' ♥ ');if(coupleLine){$('heroCoupleNames').textContent=coupleLine;$('heroCoupleNames').classList.remove('hidden');}
     // Branding loads in the background and never blocks photo browsing.
     loadStudioBranding().catch(error=>console.warn('[AlbumStudio PRO] Logo loading issue:',error));
     $('modePanel').classList.remove('hidden');
@@ -502,8 +619,9 @@
      visual.append(img);
      if(studioLogoUrl){const watermark=document.createElement('img');watermark.className='photo-watermark';watermark.src=studioLogoUrl;watermark.alt='Studio logo';visual.append(watermark);}
      else{const watermark=document.createElement('span');watermark.className='photo-watermark-text';watermark.textContent='AlbumStudio PRO';visual.append(watermark);}
-     const open=document.createElement('a');open.href=img.src;open.target='_blank';open.rel='noopener';open.textContent='View Original Photo';
-     const download=document.createElement('button');download.type='button';download.className='btn download-btn';download.textContent=studioLogo?'⬇ Download with Studio Logo':'⬇ Download with Studio Mark';download.addEventListener('click',()=>downloadBrandedPhoto(item,download));
+     addCoupleWatermark(visual);
+     const open=document.createElement('button');open.type='button';open.className='view-watermarked-btn';open.textContent='👁 View Watermarked Photo';open.addEventListener('click',()=>openWatermarkedView(item));
+     const download=document.createElement('button');download.type='button';download.className='btn download-btn';download.textContent='⬇ Download Watermarked Photo';download.addEventListener('click',()=>downloadBrandedPhoto(item,download));
      card.append(visual,open,download);host.append(card);
     });
    }
