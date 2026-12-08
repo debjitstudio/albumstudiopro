@@ -71,6 +71,25 @@
 
 @media(max-width:420px){.wrap{padding:13px 11px 32px}.hero{padding:18px 15px;border-radius:19px}.hero-main{grid-template-columns:1fr 112px}.couple-art{max-width:112px}.hero h1{font-size:25px}.card{padding:15px;border-radius:17px}.grid{gap:8px}.photo-watermark{width:62px;height:35px}.camera-actions{gap:7px}}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Requested watermark-only adjustment: couple names at the bottom; logo artwork stays transparent. */
+.photo-couple-watermark{
+ position:absolute!important;left:50%!important;top:auto!important;bottom:8%!important;width:78%!important;
+ transform:translateX(-50%)!important;rotate:none!important;text-align:center!important;
+ color:rgba(255,255,255,.40)!important;pointer-events:none!important;z-index:2!important;
+}
+.photo-watermark,.gallery-card .photo-watermark{
+ right:2.5%!important;bottom:2.5%!important;width:21%!important;height:18%!important;max-width:21%!important;
+ object-fit:contain!important;padding:0!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))!important;
+}
+.brand-logo{
+ background:transparent!important;padding:1px!important;box-shadow:none!important;
+}
+.watermark-view-logo{
+ padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))!important;
+}
 </style>
 </head><body><main class="wrap">
 <div class="brand"><div class="brand-mark"><span id="brandFallback">AS</span><img class="brand-logo hidden" id="studioBrandLogo" alt="Studio logo"></div><div class="brand-copy"><strong>AlbumStudio PRO</strong><small>Studio Wedding Photo Gallery</small></div></div>
@@ -470,23 +489,43 @@
  function safeFileName(value){return String(value||'Wedding_Photo').split('/').pop().replace(/\.[^.]+$/,'').replace(/[^a-z0-9_-]+/gi,'_').slice(0,80)||'Wedding_Photo';}
  function drawCoupleNamesOnCanvas(ctx,width,height){
   const text=coupleWatermarkText();
-  const base=Math.max(24,Math.round(Math.min(width,height)*0.060));
-  ctx.save();ctx.translate(width/2,height/2);ctx.rotate(-Math.PI/12);
-  let fontSize=base;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='950 '+fontSize+'px \"Noto Sans Bengali\", \"Nirmala UI\", Arial, sans-serif';
-  const maxWidth=width*0.90;while(ctx.measureText(text).width>maxWidth&&fontSize>18){fontSize-=2;ctx.font='950 '+fontSize+'px \"Noto Sans Bengali\", \"Nirmala UI\", Arial, sans-serif';}
-  ctx.globalAlpha=0.40;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=Math.max(2,fontSize*.07);ctx.strokeText(text,0,0,maxWidth);ctx.fillStyle='#ffffff';ctx.fillText(text,0,0,maxWidth);ctx.restore();
+  // Couple names sit near the bottom, horizontally, with the requested 40% opacity.
+  const maxWidth=width*0.70;
+  let fontSize=Math.max(22,Math.round(Math.min(width,height)*0.045));
+  ctx.save();
+  ctx.textAlign='center';
+  ctx.textBaseline='alphabetic';
+  ctx.font='950 '+fontSize+'px "Noto Sans Bengali", "Nirmala UI", Arial, sans-serif';
+  while(ctx.measureText(text).width>maxWidth&&fontSize>16){
+   fontSize-=2;
+   ctx.font='950 '+fontSize+'px "Noto Sans Bengali", "Nirmala UI", Arial, sans-serif';
+  }
+  const x=width/2;
+  const y=height-Math.max(42,Math.round(height*0.065));
+  ctx.globalAlpha=0.40;
+  ctx.lineJoin='round';
+  ctx.strokeStyle='rgba(0,0,0,.55)';
+  ctx.lineWidth=Math.max(2,fontSize*.07);
+  ctx.strokeText(text,x,y,maxWidth);
+  ctx.fillStyle='#ffffff';
+  ctx.fillText(text,x,y,maxWidth);
+  ctx.restore();
  }
  function drawStudioLogoOnCanvas(ctx,width,height){
   const pad=Math.max(18,Math.round(width*.022));
   if(studioLogo){
-   const maxW=Math.round(width*.23),maxH=Math.round(height*.15),scale=Math.min(maxW/studioLogo.width,maxH/studioLogo.height);
-   const logoW=studioLogo.width*scale,logoH=studioLogo.height*scale,badgePad=Math.max(10,Math.round(width*.010));
-   const badgeW=logoW+badgePad*2,badgeH=logoH+badgePad*2,x=width-pad-badgeW,y=height-pad-badgeH;
-   ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=Math.max(8,width*.005);ctx.fillStyle='rgba(255,255,255,.90)';
-   const radius=Math.max(10,width*.010);ctx.beginPath();ctx.moveTo(x+radius,y);ctx.arcTo(x+badgeW,y,x+badgeW,y+badgeH,radius);ctx.arcTo(x+badgeW,y+badgeH,x,y+badgeH,radius);ctx.arcTo(x,y+badgeH,x,y,radius);ctx.arcTo(x,y,x+badgeW,y,radius);ctx.closePath();ctx.fill();ctx.restore();
-   ctx.drawImage(studioLogo,x+badgePad,y+badgePad,logoW,logoH);
+   // Do not draw a white badge behind the logo. PNG alpha transparency is preserved.
+   const maxW=Math.round(width*.19),maxH=Math.round(height*.13);
+   const scale=Math.min(maxW/studioLogo.width,maxH/studioLogo.height);
+   const logoW=studioLogo.width*scale,logoH=studioLogo.height*scale;
+   const x=width-pad-logoW,y=height-pad-logoH;
+   ctx.save();
+   ctx.shadowColor='rgba(0,0,0,.55)';
+   ctx.shadowBlur=Math.max(6,width*.004);
+   ctx.drawImage(studioLogo,x,y,logoW,logoH);
+   ctx.restore();
   }else{
-   const label='AlbumStudio PRO';const fontSize=Math.max(22,Math.round(width*.021));ctx.save();ctx.font='950 '+fontSize+'px \"Noto Sans Bengali\", \"Nirmala UI\", Arial, sans-serif';
+   const label='AlbumStudio PRO';const fontSize=Math.max(22,Math.round(width*.021));ctx.save();ctx.font='950 '+fontSize+'px "Noto Sans Bengali", "Nirmala UI", Arial, sans-serif';
    const boxPad=Math.max(14,Math.round(width*.012)),boxW=ctx.measureText(label).width+boxPad*2,boxH=fontSize+boxPad*1.5,x=width-boxW-pad,y=height-boxH-pad;
    ctx.fillStyle='rgba(12,18,37,.91)';ctx.fillRect(x,y,boxW,boxH);ctx.fillStyle='#fff2c8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+boxW/2,y+boxH/2);ctx.restore();
   }
