@@ -201,6 +201,20 @@
         .review-star { line-height: 1; cursor: pointer; }
         .review-star:focus-visible { outline: 2px solid #facc15; outline-offset: 3px; border-radius: 4px; }
     </style>
+
+    <style>
+        .demo-filter{white-space:nowrap;border:1px solid #374151;background:#171b23;color:#cbd5e1;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;transition:.2s}
+        .demo-filter:hover,.demo-filter.active{background:#facc15;border-color:#facc15;color:#090b0f}
+        .demo-page-card{background:#171a20;border:1px solid #30343c;border-radius:12px;overflow:hidden;text-align:left;transition:border-color .2s,transform .2s;min-width:0}
+        .demo-page-card:hover{border-color:#eab308;transform:translateY(-2px)}
+        .demo-page-card img{width:100%;height:clamp(92px,10vw,150px);object-fit:cover;background:#0a0d12}
+        .demo-page-card .demo-page-meta{padding:7px 8px}
+        .demo-page-card .demo-page-name{font-size:10px;color:#f3f4f6;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .demo-page-card .demo-page-category{font-size:9px;color:#9ca3af;margin-top:2px}
+        #demoLightbox img{pointer-events:auto}
+        @media(max-width:640px){.demo-page-card img{height:105px}.demo-filter{padding:7px 11px}}
+    </style>
+
 </head>
 <body class="antialiased relative" oncontextmenu="return false;">
 
@@ -392,10 +406,59 @@
                     </div>
                 </div>
 
+                <!-- Customer Album Demo Gallery CTA -->
+                <button type="button" onclick="openDemoGallery()"
+                    class="w-full mt-5 rounded-2xl border border-yellow-400/70 bg-gradient-to-r from-[#1c2515] via-[#202713] to-[#141c13] hover:from-[#29351b] hover:to-[#1d2817] p-3 sm:p-4 flex items-center gap-3 text-left transition duration-200 shadow-[0_8px_28px_rgba(250,204,21,.10)] group">
+                    <span class="w-11 h-11 rounded-xl bg-yellow-300 text-black flex items-center justify-center text-xl shrink-0 shadow-lg"><i class="fa-solid fa-grip"></i></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block font-extrabold text-white text-sm sm:text-base">View Demo Files</span>
+                        <span id="demoGalleryCount" class="block text-gray-400 text-[10px] sm:text-xs mt-0.5">Wedding · Birthday · Rice Ceremony · Upanoyon</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-right text-yellow-300 group-hover:translate-x-1 transition"></i>
+                </button>
+
             </div>
         </div>
     </section>
 	
+
+    <!-- Customer Album Demo Gallery Modal -->
+    <div id="demoGalleryModal" class="hidden fixed inset-0 z-[150] bg-[#07090d] text-white" role="dialog" aria-modal="true" aria-labelledby="demoGalleryTitle">
+        <div class="h-full flex flex-col">
+            <div class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-gray-800 bg-[#111318]">
+                <div class="min-w-0">
+                    <h2 id="demoGalleryTitle" class="font-black text-sm sm:text-lg">ALBUM DESIGN DEMO GALLERY</h2>
+                    <p class="text-[10px] sm:text-xs text-gray-400">Watermarked preview files · Download originals are not available</p>
+                </div>
+                <button type="button" onclick="closeDemoGallery()" class="w-10 h-10 rounded-full border border-gray-700 text-gray-300 hover:text-white hover:border-yellow-400 text-2xl shrink-0" aria-label="Close gallery">&times;</button>
+            </div>
+            <div class="shrink-0 px-3 sm:px-6 py-3 border-b border-gray-800 bg-[#0b0e13]">
+                <div id="demoCategoryFilters" class="flex gap-2 overflow-x-auto pb-1">
+                    <button type="button" data-demo-category="all" class="demo-filter active">All Designs</button>
+                    <button type="button" data-demo-category="wedding" class="demo-filter">Wedding</button>
+                    <button type="button" data-demo-category="birthday" class="demo-filter">Birthday</button>
+                    <button type="button" data-demo-category="rice-ceremony" class="demo-filter">Rice Ceremony</button>
+                    <button type="button" data-demo-category="upanoyon" class="demo-filter">Upanoyon</button>
+                    <button type="button" data-demo-category="other" class="demo-filter">Other</button>
+                </div>
+                <div class="flex justify-between items-center mt-2 text-[10px] sm:text-xs text-gray-500"><span id="demoGalleryStatus" role="status" aria-live="polite">Loading demo pages...</span><span id="demoGalleryTotal"></span></div>
+            </div>
+            <div id="demoGalleryGrid" class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2.5 sm:gap-3 content-start">
+                <div class="col-span-full text-center py-20 text-gray-500">Loading demo pages...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-screen demo image viewer -->
+    <div id="demoLightbox" class="hidden fixed inset-0 z-[170] bg-black/95 items-center justify-center p-3 sm:p-8" role="dialog" aria-modal="true" aria-label="Demo page preview">
+        <button type="button" onclick="closeDemoLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/70 border border-gray-600 text-white text-2xl" aria-label="Close preview">&times;</button>
+        <button type="button" onclick="stepDemoLightbox(-1)" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 border border-gray-600 text-white text-xl" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+        <figure class="max-w-[92vw] max-h-[88vh] flex flex-col items-center justify-center">
+            <img id="demoLightboxImage" src="" alt="Watermarked album demo page" class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl border border-gray-800">
+            <figcaption id="demoLightboxCaption" class="text-gray-300 text-xs sm:text-sm mt-3 text-center"></figcaption>
+        </figure>
+        <button type="button" onclick="stepDemoLightbox(1)" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 border border-gray-600 text-white text-xl" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
 
     <!-- Airtel Merchant UPI Payment & WhatsApp Proof Modal -->
     <div id="paymentModal"
@@ -1236,6 +1299,7 @@ document.addEventListener('keydown', function (event) {
 		
     </script>
 
+    <script src="demo-gallery.js" defer></script>
     <script src="reviews.js" defer></script>
 </body>
 </html>
