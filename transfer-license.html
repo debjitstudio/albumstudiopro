@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PC Change / License Transfer | AlbumStudio PRO</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b13;--panel:#111827;--line:#263247;--gold:#facc15;--muted:#9ca3af;--green:#34d399;--red:#f87171}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at top,#142039 0,#080b13 55%);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f9fafb;min-height:100vh;padding:32px 16px}
+    .wrap{max-width:760px;margin:auto}
+    .brand{font-weight:900;letter-spacing:.08em;color:var(--gold);font-size:14px;text-align:center;margin:10px 0 8px}
+    h1{text-align:center;font-size:clamp(26px,5vw,38px);margin:0 0 8px}
+    .lead{text-align:center;color:var(--muted);line-height:1.6;margin:0 auto 26px;max-width:620px}
+    .card{background:rgba(17,24,39,.96);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 60px #0008}
+    .notice{border:1px solid #725d16;background:#3b300d66;border-radius:12px;padding:14px 16px;color:#fef3c7;line-height:1.55;font-size:14px;margin-bottom:22px}
+    label{display:block;font-size:13px;font-weight:750;margin:18px 0 8px}
+    input{width:100%;background:#090e18;border:1px solid #344155;border-radius:10px;color:white;padding:14px;font:600 15px ui-monospace,monospace;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #facc1522}
+    .hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:7px}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:20px 0;color:#d1d5db;font-size:13px;line-height:1.5}
+    .check input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+    button,.back{border:0;border-radius:11px;padding:15px 18px;font-size:15px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+    #submitBtn{width:100%;background:linear-gradient(135deg,#facc15,#f59e0b);color:#171717}
+    #submitBtn:disabled{opacity:.55;cursor:wait}
+    .back{background:#182235;border:1px solid #344155;color:#e5e7eb;width:100%;margin-top:12px;font-size:13px}
+    #status{display:none;border-radius:12px;padding:14px 16px;margin-top:18px;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+    #status.error{display:block;background:#3b1117;border:1px solid #7f1d1d;color:#fecaca}
+    #status.success{display:block;background:#052e24;border:1px solid #047857;color:#d1fae5}
+    #newKeyBox{display:none;margin-top:16px;padding:16px;border:1px dashed #10b981;border-radius:12px;background:#031d18}
+    #newKey{font:800 18px ui-monospace,monospace;letter-spacing:.04em;overflow-wrap:anywhere;color:#a7f3d0}
+    #copyBtn{width:100%;margin-top:12px;background:#10b981;color:#06251d;padding:12px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+    .step{background:#0b1220;border:1px solid #243148;border-radius:12px;padding:13px;font-size:12px;color:#cbd5e1;line-height:1.5}
+    .step b{display:block;color:var(--gold);font-size:13px;margin-bottom:5px}
+    footer{text-align:center;color:#6b7280;font-size:11px;margin:22px 0}
+    @media(max-width:560px){body{padding:22px 12px}.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">ALBUMSTUDIO PRO</div>
+    <h1>PC Change / License Transfer</h1>
+    <p class="lead">আপনার কম্পিউটার পরিবর্তন হয়েছে? আগের License-এর বাকি মেয়াদ নতুন কম্পিউটারে নিয়ে যান।</p>
+
+    <section class="card">
+      <div class="notice">
+        <strong>গুরুত্বপূর্ণ:</strong> Transfer সফল হলে পুরোনো License Key সঙ্গে সঙ্গে বাতিল হবে এবং নতুন কম্পিউটারের জন্য নতুন Key তৈরি হবে। আপনার আগের Expiry Date অপরিবর্তিত থাকবে—নতুন করে ৩০ দিন বা ১ বছর যোগ হবে না।
+      </div>
+
+      <form id="transferForm">
+        <label for="licenseKey">পুরোনো License Key</label>
+        <input id="licenseKey" name="license_key" type="text" maxlength="100" placeholder="AST30D-XXXX-XXXX-XXXX" autocomplete="off" required>
+        <div class="hint">যে Key দিয়ে আপনার পুরোনো কম্পিউটারে AlbumStudio PRO চালু ছিল, সেটি লিখুন।</div>
+
+        <label for="newHwid">নতুন কম্পিউটারের HWID / Device ID</label>
+        <input id="newHwid" name="hwid" type="text" maxlength="40" placeholder="ASPRO-XXXX-XXXX-XXXX" autocomplete="off" required>
+        <div class="hint">নতুন কম্পিউটারে AlbumStudio PRO খুলে Activation / Device ID অংশ থেকে HWID Copy করে এখানে Paste করুন।</div>
+
+        <label class="check">
+          <input id="confirmTransfer" type="checkbox" required>
+          <span>আমি নিশ্চিত করছি যে এটি আমার নতুন কম্পিউটার। Transfer সফল হলে পুরোনো কম্পিউটারের License বন্ধ হয়ে যাবে এবং পুরোনো Key আর ব্যবহার করা যাবে না।</span>
+        </label>
+
+        <button id="submitBtn" type="submit">TRANSFER LICENSE SECURELY</button>
+      </form>
+
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="newKeyBox">
+        <div style="font-size:12px;color:#6ee7b7;font-weight:800;margin-bottom:8px">YOUR NEW LICENSE KEY</div>
+        <div id="newKey"></div>
+        <button id="copyBtn" type="button">COPY NEW LICENSE KEY</button>
+        <p style="font-size:12px;color:#a7f3d0;line-height:1.5;margin:12px 0 0">এই নতুন Key কপি করে নতুন কম্পিউটারের AlbumStudio PRO-তে Activate করুন। এই পেজ বন্ধ করার আগে Key-টি নিরাপদে সংরক্ষণ করুন।</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>01 · OLD KEY</b>আগের কম্পিউটারে ব্যবহৃত License Key দিন।</div>
+        <div class="step"><b>02 · NEW HWID</b>নতুন কম্পিউটারের Device ID দিন।</div>
+        <div class="step"><b>03 · ACTIVATE</b>নতুন Key Copy করে সফটওয়্যারে Activate করুন।</div>
+      </div>
+      <a class="back" href="https://albumstudiopro.in/">← BACK TO ALBUMSTUDIO PRO</a>
+    </section>
+    <footer>Official AlbumStudio PRO License Transfer · Secure server verification</footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const endpoint = 'https://addguru.xyz/albumstudio/activate.php';
+      const form = document.getElementById('transferForm');
+      const keyInput = document.getElementById('licenseKey');
+      const hwidInput = document.getElementById('newHwid');
+      const button = document.getElementById('submitBtn');
+      const statusBox = document.getElementById('status');
+      const newKeyBox = document.getElementById('newKeyBox');
+      const newKeyText = document.getElementById('newKey');
+      const copyBtn = document.getElementById('copyBtn');
+
+      keyInput.addEventListener('input', () => {
+        keyInput.value = keyInput.value.toUpperCase().replace(/\s+/g, '');
+      });
+      hwidInput.addEventListener('input', () => {
+        hwidInput.value = hwidInput.value.toUpperCase().replace(/\s+/g, '');
+      });
+
+      function showError(message) {
+        statusBox.className = 'error';
+        statusBox.textContent = message;
+        newKeyBox.style.display = 'none';
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        statusBox.className = '';
+        statusBox.style.display = 'none';
+        newKeyBox.style.display = 'none';
+
+        const licenseKey = keyInput.value.trim().toUpperCase();
+        const hwid = hwidInput.value.trim().toUpperCase();
+
+        if (!licenseKey) return showError('পুরোনো License Key লিখুন।');
+        if (!/^ASPRO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(hwid)) {
+          return showError('সঠিক HWID দিন। Format: ASPRO-XXXX-XXXX-XXXX');
+        }
+        if (!document.getElementById('confirmTransfer').checked) {
+          return showError('Transfer করার আগে নিশ্চিতকরণ বাক্সে Tick দিন।');
+        }
+
+        button.disabled = true;
+        button.textContent = 'VERIFYING & TRANSFERRING...';
+        try {
+          const body = new URLSearchParams({
+            action: 'transfer',
+            license_key: licenseKey,
+            hwid: hwid
+          });
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            mode: 'cors',
+            cache: 'no-store',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+            body: body.toString()
+          });
+          let data;
+          try {
+            data = await response.json();
+          } catch (_) {
+            throw new Error('সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি। কিছু পরিবর্তন করা হয়েছে কি না নিশ্চিত না হয়ে আবার Submit করবেন না; Support-এ যোগাযোগ করুন।');
+          }
+
+          if (!response.ok || data.status !== 'success' || !data.new_key) {
+            throw new Error(data.message || 'License Transfer করা যায়নি।');
+          }
+
+          statusBox.className = 'success';
+          statusBox.textContent = data.message + ' আগের Expiry Date: ' + data.expiry_date +
+            (data.remaining_days === null ? ' (Lifetime)' : ' · বাকি প্রায় ' + data.remaining_days + ' দিন।');
+          newKeyText.textContent = data.new_key;
+          newKeyBox.style.display = 'block';
+          button.textContent = 'TRANSFER COMPLETED';
+          form.querySelectorAll('input').forEach((el) => { if (el.type !== 'checkbox') el.disabled = true; });
+          document.getElementById('confirmTransfer').disabled = true;
+          copyBtn.focus();
+        } catch (error) {
+          showError(error && error.message ? error.message : 'Network error. ইন্টারনেট সংযোগ পরীক্ষা করে Support-এ যোগাযোগ করুন।');
+          button.disabled = false;
+          button.textContent = 'TRANSFER LICENSE SECURELY';
+        }
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const value = newKeyText.textContent;
+        try {
+          await navigator.clipboard.writeText(value);
+          copyBtn.textContent = 'COPIED';
+        } catch (_) {
+          const range = document.createRange();
+          range.selectNodeContents(newKeyText);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          copyBtn.textContent = 'SELECTED — PRESS CTRL+C';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
