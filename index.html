@@ -213,6 +213,35 @@
         .demo-page-card .demo-page-category{font-size:9px;color:#9ca3af;margin-top:2px}
         #demoLightbox img{pointer-events:auto}
         @media(max-width:640px){.demo-page-card img{height:105px}.demo-filter{padding:7px 11px}}
+
+        /* Demo gallery scrolling: constrain the flex shell and let the grid own vertical scrolling. */
+        #demoGalleryModal{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:contain}
+        #demoGalleryModal>.demo-gallery-shell{height:100%;min-height:0;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+        #demoGalleryGrid{
+            flex:1 1 auto !important;
+            min-height:0 !important;
+            max-height:none !important;
+            height:auto !important;
+            overflow-y:scroll !important;
+            overflow-x:hidden !important;
+            overscroll-behavior-y:contain;
+            -webkit-overflow-scrolling:touch;
+            touch-action:pan-y;
+            align-content:start;
+            grid-auto-rows:max-content;
+            scrollbar-width:auto;
+            scrollbar-color:#d4a900 #171b23;
+        }
+        #demoGalleryGrid::-webkit-scrollbar{width:11px}
+        #demoGalleryGrid::-webkit-scrollbar-track{background:#171b23;border-radius:8px}
+        #demoGalleryGrid::-webkit-scrollbar-thumb{background:#b88d00;border:2px solid #171b23;border-radius:8px}
+        #demoGalleryGrid::-webkit-scrollbar-thumb:hover{background:#facc15}
+        #demoCategoryFilters{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+        @media(max-width:640px){
+            #demoGalleryGrid{padding:10px !important;gap:9px !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+            #demoGalleryModal>.demo-gallery-shell{height:100dvh}
+            #demoGalleryGrid .demo-page-card img{height:clamp(105px,30vw,155px)}
+        }
     </style>
 
 </head>
@@ -431,7 +460,7 @@
 
     <!-- Customer Album Demo Gallery Modal -->
     <div id="demoGalleryModal" class="hidden fixed inset-0 z-[150] bg-[#07090d] text-white" role="dialog" aria-modal="true" aria-labelledby="demoGalleryTitle">
-        <div class="h-full flex flex-col">
+        <div class="demo-gallery-shell h-full min-h-0 flex flex-col">
             <div class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-gray-800 bg-[#111318]">
                 <div class="min-w-0">
                     <h2 id="demoGalleryTitle" class="font-black text-sm sm:text-lg">ALBUM DESIGN DEMO GALLERY</h2>
@@ -448,9 +477,16 @@
                     <button type="button" data-demo-category="upanoyon" class="demo-filter">Upanoyon</button>
                     <button type="button" data-demo-category="other" class="demo-filter">Other</button>
                 </div>
-                <div class="flex justify-between items-center mt-2 text-[10px] sm:text-xs text-gray-500"><span id="demoGalleryStatus" role="status" aria-live="polite">Loading demo pages...</span><span id="demoGalleryTotal"></span></div>
+                <div class="flex justify-between items-center gap-2 mt-2 text-[10px] sm:text-xs text-gray-500">
+                    <span id="demoGalleryStatus" role="status" aria-live="polite">Loading demo pages...</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="demoGalleryTotal"></span>
+                        <button type="button" onclick="scrollDemoGalleryTo('top')" class="rounded-md border border-gray-700 bg-[#171b23] px-2 py-1 text-gray-300 hover:border-yellow-400 hover:text-yellow-300" aria-label="Scroll to top">↑ Top</button>
+                        <button type="button" onclick="scrollDemoGalleryTo('bottom')" class="rounded-md border border-gray-700 bg-[#171b23] px-2 py-1 text-gray-300 hover:border-yellow-400 hover:text-yellow-300" aria-label="Scroll to bottom">↓ More</button>
+                    </div>
+                </div>
             </div>
-            <div id="demoGalleryGrid" class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2.5 sm:gap-3 content-start">
+            <div id="demoGalleryGrid" role="region" aria-label="Scrollable album demo pages" tabindex="0" class="flex-1 min-h-0 overflow-y-scroll overflow-x-hidden overscroll-contain p-3 sm:p-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2.5 sm:gap-3 content-start">
                 <div class="col-span-full text-center py-20 text-gray-500">Loading demo pages...</div>
             </div>
         </div>
@@ -640,11 +676,11 @@
             <div class="w-20 h-1 bg-gold mx-auto mt-3 rounded"></div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
             <!-- Video 1 -->
             <div class="bg-dark-card p-3 sm:p-4 rounded-2xl border border-gray-800 shadow-xl">
                 <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/UbXulDE_8CI" title="AlbumStudio PRO | AI Wedding Album Design, Photo Editing" frameborder="0" allowfullscreen></iframe>
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/UbXulDE_8CI" title="AlbumStudio PRO | AI Wedding Album Design, Photo Editing" frameborder="0" loading="lazy" allowfullscreen></iframe>
                 </div>
                 <h4 class="font-bold text-sm sm:text-base md:text-lg mt-3 text-center text-gray-200">Create a 12x36 Wedding Album in One Click</h4>
             </div>
@@ -652,11 +688,17 @@
             <!-- Video 2 -->
             <div class="bg-dark-card p-3 sm:p-4 rounded-2xl border border-gray-800 shadow-xl">
                 <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/Lgo9z_vDI6o" title="
-Muslim Wedding Album Design Full Tutorial | First Page to Last Page | AlbumStudio PRO" frameborder="0" allowfullscreen></iframe>
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/Lgo9z_vDI6o" title="Muslim Wedding Album Design Full Tutorial | First Page to Last Page | AlbumStudio PRO" frameborder="0" loading="lazy" allowfullscreen></iframe>
                 </div>
-                <h4 class="font-bold text-sm sm:text-base md:text-lg mt-3 text-center text-gray-200">
-Muslim Wedding Album Design Full Tutorial</h4>
+                <h4 class="font-bold text-sm sm:text-base md:text-lg mt-3 text-center text-gray-200">Muslim Wedding Album Design Full Tutorial</h4>
+            </div>
+
+            <!-- Video 3: Customer-supplied YouTube tutorial -->
+            <div class="bg-dark-card p-3 sm:p-4 rounded-2xl border border-gray-800 shadow-xl">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+                    <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/HSetwv2ag_0" title="AlbumStudio PRO Demo Video 3" frameborder="0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <h4 class="font-bold text-sm sm:text-base md:text-lg mt-3 text-center text-gray-200">AlbumStudio PRO – Additional Demo Tutorial</h4>
             </div>
         </div>
     </section>
@@ -1306,6 +1348,14 @@ document.addEventListener('keydown', function (event) {
 		
     </script>
 
+    <script>
+        // Explicit scroll controls for desktop and touch devices.
+        window.scrollDemoGalleryTo = function (direction) {
+            const grid = document.getElementById('demoGalleryGrid');
+            if (!grid) return;
+            grid.scrollTo({ top: direction === 'bottom' ? grid.scrollHeight : 0, behavior: 'smooth' });
+        };
+    </script>
     <script src="demo-gallery.js" defer></script>
     <script src="reviews.js" defer></script>
 </body>
