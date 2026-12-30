@@ -4,81 +4,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080b13">
   <title>PC Change / License Transfer | AlbumStudio PRO</title>
   <style>
-    :root{color-scheme:dark;--bg:#080b13;--panel:#111827;--line:#263247;--gold:#facc15;--muted:#9ca3af;--green:#34d399;--red:#f87171}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at top,#142039 0,#080b13 55%);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f9fafb;min-height:100vh;padding:32px 16px}
-    .wrap{max-width:760px;margin:auto}
-    .brand{font-weight:900;letter-spacing:.08em;color:var(--gold);font-size:14px;text-align:center;margin:10px 0 8px}
-    h1{text-align:center;font-size:clamp(26px,5vw,38px);margin:0 0 8px}
-    .lead{text-align:center;color:var(--muted);line-height:1.6;margin:0 auto 26px;max-width:620px}
-    .card{background:rgba(17,24,39,.96);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 60px #0008}
-    .notice{border:1px solid #725d16;background:#3b300d66;border-radius:12px;padding:14px 16px;color:#fef3c7;line-height:1.55;font-size:14px;margin-bottom:22px}
-    label{display:block;font-size:13px;font-weight:750;margin:18px 0 8px}
-    input{width:100%;background:#090e18;border:1px solid #344155;border-radius:10px;color:white;padding:14px;font:600 15px ui-monospace,monospace;outline:none}
-    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #facc1522}
-    .hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:7px}
-    .check{display:flex;gap:10px;align-items:flex-start;margin:20px 0;color:#d1d5db;font-size:13px;line-height:1.5}
-    .check input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--gold);flex:none}
-    button,.back{border:0;border-radius:11px;padding:15px 18px;font-size:15px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px}
-    #submitBtn{width:100%;background:linear-gradient(135deg,#facc15,#f59e0b);color:#171717}
-    #submitBtn:disabled{opacity:.55;cursor:wait}
-    .back{background:#182235;border:1px solid #344155;color:#e5e7eb;width:100%;margin-top:12px;font-size:13px}
-    #status{display:none;border-radius:12px;padding:14px 16px;margin-top:18px;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
-    #status.error{display:block;background:#3b1117;border:1px solid #7f1d1d;color:#fecaca}
-    #status.success{display:block;background:#052e24;border:1px solid #047857;color:#d1fae5}
-    #newKeyBox{display:none;margin-top:16px;padding:16px;border:1px dashed #10b981;border-radius:12px;background:#031d18}
-    #newKey{font:800 18px ui-monospace,monospace;letter-spacing:.04em;overflow-wrap:anywhere;color:#a7f3d0}
-    #copyBtn{width:100%;margin-top:12px;background:#10b981;color:#06251d;padding:12px}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
-    .step{background:#0b1220;border:1px solid #243148;border-radius:12px;padding:13px;font-size:12px;color:#cbd5e1;line-height:1.5}
-    .step b{display:block;color:var(--gold);font-size:13px;margin-bottom:5px}
-    footer{text-align:center;color:#6b7280;font-size:11px;margin:22px 0}
-    @media(max-width:560px){body{padding:22px 12px}.steps{grid-template-columns:1fr}}
+    :root {
+      color-scheme: dark;
+      --bg:#080b13; --panel:#111827; --line:#263247; --gold:#facc15;
+      --muted:#9ca3af; --green:#34d399; --red:#f87171; --blue:#60a5fa;
+    }
+    * { box-sizing:border-box }
+    body {
+      margin:0; min-height:100vh; padding:32px 16px; color:#f9fafb;
+      background:radial-gradient(ellipse at top,#142039 0,#080b13 55%);
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .wrap { max-width:760px; margin:auto }
+    .brand { margin:10px 0 8px; text-align:center; color:var(--gold); font-size:14px; font-weight:900; letter-spacing:.09em }
+    h1 { margin:0 0 8px; text-align:center; font-size:clamp(26px,5vw,38px); line-height:1.15 }
+    .lead { max-width:620px; margin:0 auto 26px; color:var(--muted); text-align:center; line-height:1.65 }
+    .card { padding:clamp(20px,4vw,32px); border:1px solid var(--line); border-radius:20px; background:rgba(17,24,39,.97); box-shadow:0 20px 60px #0008 }
+    .notice { margin-bottom:20px; padding:14px 16px; border:1px solid #725d16; border-radius:12px; background:#3b300d66; color:#fef3c7; font-size:14px; line-height:1.6 }
+    label { display:block; margin:18px 0 8px; font-size:13px; font-weight:750 }
+    input[type="text"] { width:100%; padding:14px; border:1px solid #344155; border-radius:10px; outline:none; background:#090e18; color:white; font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace }
+    input[type="text"]:focus { border-color:var(--gold); box-shadow:0 0 0 3px #facc1522 }
+    .hint { margin-top:7px; color:var(--muted); font-size:12px; line-height:1.5 }
+    .device { display:flex; align-items:flex-start; gap:11px; margin:16px 0 6px; padding:13px 14px; border:1px solid #344155; border-radius:12px; background:#0b1220; font-size:13px; line-height:1.5 }
+    .device .dot { width:9px; height:9px; flex:none; margin-top:5px; border-radius:50%; background:#64748b }
+    .device.ready { border-color:#047857; background:#052e244d }
+    .device.ready .dot { background:var(--green); box-shadow:0 0 0 4px #34d39922 }
+    .device.waiting { border-color:#725d16; background:#3b300d33 }
+    .device.waiting .dot { background:var(--gold); box-shadow:0 0 0 4px #facc1522 }
+    .device strong { display:block; margin-bottom:2px }
+    #deviceId { display:block; margin-top:5px; color:#a7f3d0; font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere }
+    .check { display:flex; align-items:flex-start; gap:10px; margin:20px 0; color:#d1d5db; font-size:13px; line-height:1.55 }
+    .check input { width:17px; height:17px; flex:none; margin:2px 0 0; accent-color:var(--gold) }
+    button,.back { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:15px 18px; border:0; border-radius:11px; font-size:15px; font-weight:900; text-decoration:none; cursor:pointer }
+    #submitBtn { width:100%; background:linear-gradient(135deg,#facc15,#f59e0b); color:#171717 }
+    #submitBtn:disabled { opacity:.5; cursor:not-allowed }
+    .back { width:100%; margin-top:12px; border:1px solid #344155; background:#182235; color:#e5e7eb; font-size:13px }
+    #status { display:none; margin-top:18px; padding:14px 16px; border-radius:12px; font-size:14px; line-height:1.55; overflow-wrap:anywhere }
+    #status.error { display:block; border:1px solid #7f1d1d; background:#3b1117; color:#fecaca }
+    #status.success { display:block; border:1px solid #047857; background:#052e24; color:#d1fae5 }
+    #newKeyBox { display:none; margin-top:16px; padding:16px; border:1px dashed #10b981; border-radius:12px; background:#031d18 }
+    #newKey { color:#a7f3d0; font:800 18px ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.04em; overflow-wrap:anywhere }
+    #copyBtn { width:100%; margin-top:12px; padding:12px; background:#10b981; color:#06251d }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px }
+    .step { padding:13px; border:1px solid #243148; border-radius:12px; background:#0b1220; color:#cbd5e1; font-size:12px; line-height:1.5 }
+    .step b { display:block; margin-bottom:5px; color:var(--gold); font-size:13px }
+    footer { margin:22px 0; color:#6b7280; text-align:center; font-size:11px }
+    @media(max-width:560px) { body{padding:22px 12px} .steps{grid-template-columns:1fr} }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="brand">ALBUMSTUDIO PRO</div>
     <h1>PC Change / License Transfer</h1>
-    <p class="lead">আপনার কম্পিউটার পরিবর্তন হয়েছে? আগের License-এর বাকি মেয়াদ নতুন কম্পিউটারে নিয়ে যান।</p>
+    <p class="lead">Moving to a new computer? Transfer the unused time on your existing license to your new PC without purchasing another plan.</p>
 
     <section class="card">
       <div class="notice">
-        <strong>গুরুত্বপূর্ণ:</strong> Transfer সফল হলে পুরোনো License Key সঙ্গে সঙ্গে বাতিল হবে এবং নতুন কম্পিউটারের জন্য নতুন Key তৈরি হবে। আপনার আগের Expiry Date অপরিবর্তিত থাকবে—নতুন করে ৩০ দিন বা ১ বছর যোগ হবে না।
+        <strong>Important:</strong> After a successful transfer, your old license key will be permanently retired and a replacement key will be created for this computer. Your existing expiry date will remain exactly the same. No extra days or months will be added.
+      </div>
+
+      <div id="deviceStatus" class="device waiting" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <strong id="deviceTitle">Waiting for this computer's device ID</strong>
+          <span id="deviceDescription">Open this page using the PC Transfer option inside AlbumStudio PRO on your new computer. The software will provide the device ID automatically.</span>
+          <code id="deviceId" hidden></code>
+        </div>
       </div>
 
       <form id="transferForm">
-        <label for="licenseKey">পুরোনো License Key</label>
-        <input id="licenseKey" name="license_key" type="text" maxlength="100" placeholder="AST30D-XXXX-XXXX-XXXX" autocomplete="off" required>
-        <div class="hint">যে Key দিয়ে আপনার পুরোনো কম্পিউটারে AlbumStudio PRO চালু ছিল, সেটি লিখুন।</div>
-
-        <label for="newHwid">নতুন কম্পিউটারের HWID / Device ID</label>
-        <input id="newHwid" name="hwid" type="text" maxlength="40" placeholder="ASPRO-XXXX-XXXX-XXXX" autocomplete="off" required>
-        <div class="hint">নতুন কম্পিউটারে AlbumStudio PRO খুলে Activation / Device ID অংশ থেকে HWID Copy করে এখানে Paste করুন।</div>
+        <label for="licenseKey">Old License Key</label>
+        <input id="licenseKey" name="license_key" type="text" maxlength="100" placeholder="Enter your existing license key" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <div class="hint">Enter the license key that was activated on your previous computer. You do not need to enter a hardware ID.</div>
 
         <label class="check">
           <input id="confirmTransfer" type="checkbox" required>
-          <span>আমি নিশ্চিত করছি যে এটি আমার নতুন কম্পিউটার। Transfer সফল হলে পুরোনো কম্পিউটারের License বন্ধ হয়ে যাবে এবং পুরোনো Key আর ব্যবহার করা যাবে না।</span>
+          <span>I confirm that I am moving my license to a new computer. Once the transfer succeeds, the old computer will lose access and the old license key will no longer work.</span>
         </label>
 
-        <button id="submitBtn" type="submit">TRANSFER LICENSE SECURELY</button>
+        <button id="submitBtn" type="submit" disabled>TRANSFER LICENSE SECURELY</button>
       </form>
 
       <div id="status" role="status" aria-live="polite"></div>
+
       <div id="newKeyBox">
-        <div style="font-size:12px;color:#6ee7b7;font-weight:800;margin-bottom:8px">YOUR NEW LICENSE KEY</div>
+        <div style="margin-bottom:8px;color:#6ee7b7;font-size:12px;font-weight:800">YOUR NEW LICENSE KEY</div>
         <div id="newKey"></div>
         <button id="copyBtn" type="button">COPY NEW LICENSE KEY</button>
-        <p style="font-size:12px;color:#a7f3d0;line-height:1.5;margin:12px 0 0">এই নতুন Key কপি করে নতুন কম্পিউটারের AlbumStudio PRO-তে Activate করুন। এই পেজ বন্ধ করার আগে Key-টি নিরাপদে সংরক্ষণ করুন।</p>
+        <p style="margin:12px 0 0;color:#a7f3d0;font-size:12px;line-height:1.5">Copy this new key and activate AlbumStudio PRO on this computer. Save the key before closing this page.</p>
       </div>
 
       <div class="steps">
-        <div class="step"><b>01 · OLD KEY</b>আগের কম্পিউটারে ব্যবহৃত License Key দিন।</div>
-        <div class="step"><b>02 · NEW HWID</b>নতুন কম্পিউটারের Device ID দিন।</div>
-        <div class="step"><b>03 · ACTIVATE</b>নতুন Key Copy করে সফটওয়্যারে Activate করুন।</div>
+        <div class="step"><b>01 · ENTER OLD KEY</b>Enter the license key currently used on your previous computer.</div>
+        <div class="step"><b>02 · DEVICE ID DETECTED</b>AlbumStudio PRO provides this computer's device ID automatically. No manual entry is required.</div>
+        <div class="step"><b>03 · ACTIVATE NEW KEY</b>Copy the replacement key and activate the software on this computer.</div>
       </div>
+
       <a class="back" href="https://albumstudiopro.in/">← BACK TO ALBUMSTUDIO PRO</a>
     </section>
     <footer>Official AlbumStudio PRO License Transfer · Secure server verification</footer>
@@ -87,28 +111,75 @@
   <script>
     (() => {
       'use strict';
+
       const endpoint = 'https://addguru.xyz/albumstudio/activate.php';
       const form = document.getElementById('transferForm');
       const keyInput = document.getElementById('licenseKey');
-      const hwidInput = document.getElementById('newHwid');
       const button = document.getElementById('submitBtn');
       const statusBox = document.getElementById('status');
       const newKeyBox = document.getElementById('newKeyBox');
       const newKeyText = document.getElementById('newKey');
       const copyBtn = document.getElementById('copyBtn');
+      const deviceStatus = document.getElementById('deviceStatus');
+      const deviceTitle = document.getElementById('deviceTitle');
+      const deviceDescription = document.getElementById('deviceDescription');
+      const deviceId = document.getElementById('deviceId');
+
+      let currentHwid = '';
+
+      function normalizeHwid(value) {
+        return String(value || '').trim().toUpperCase().replace(/\s+/g, '');
+      }
+
+      function isValidHwid(value) {
+        return /^ASPRO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(value);
+      }
+
+      function setDetectedHwid(value) {
+        const hwid = normalizeHwid(value);
+        if (!isValidHwid(hwid)) return false;
+        currentHwid = hwid;
+        deviceStatus.className = 'device ready';
+        deviceTitle.textContent = 'This computer has been detected';
+        deviceDescription.textContent = 'The device ID was supplied automatically by AlbumStudio PRO.';
+        deviceId.hidden = false;
+        deviceId.textContent = hwid;
+        button.disabled = false;
+        return true;
+      }
+
+      function findHwidInLaunchContext() {
+        const query = new URLSearchParams(window.location.search);
+        const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        return query.get('hwid') || query.get('device_id') || hash.get('hwid') || hash.get('device_id') || '';
+      }
+
+      function showError(message) {
+        statusBox.className = 'error';
+        statusBox.style.display = 'block';
+        statusBox.textContent = message;
+        newKeyBox.style.display = 'none';
+      }
+
+      // Preferred handoff: AlbumStudio PRO opens this page with
+      // https://albumstudiopro.in/transfer-license.html#hwid=ASPRO-XXXX-XXXX-XXXX
+      // The HWID is read locally from the URL fragment and is not sent in the HTTP page request.
+      const launchHwid = findHwidInLaunchContext();
+      if (launchHwid) {
+        setDetectedHwid(launchHwid);
+        // Remove the device ID from the visible URL after reading it.
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+
+      // Optional same-origin app/webview handoff.
+      window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin || !event.data || typeof event.data !== 'object') return;
+        if (event.data.type === 'ASPRO_DEVICE_INFO') setDetectedHwid(event.data.hwid);
+      });
 
       keyInput.addEventListener('input', () => {
         keyInput.value = keyInput.value.toUpperCase().replace(/\s+/g, '');
       });
-      hwidInput.addEventListener('input', () => {
-        hwidInput.value = hwidInput.value.toUpperCase().replace(/\s+/g, '');
-      });
-
-      function showError(message) {
-        statusBox.className = 'error';
-        statusBox.textContent = message;
-        newKeyBox.style.display = 'none';
-      }
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -117,24 +188,20 @@
         newKeyBox.style.display = 'none';
 
         const licenseKey = keyInput.value.trim().toUpperCase();
-        const hwid = hwidInput.value.trim().toUpperCase();
-
-        if (!licenseKey) return showError('পুরোনো License Key লিখুন।');
-        if (!/^ASPRO-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(hwid)) {
-          return showError('সঠিক HWID দিন। Format: ASPRO-XXXX-XXXX-XXXX');
-        }
-        if (!document.getElementById('confirmTransfer').checked) {
-          return showError('Transfer করার আগে নিশ্চিতকরণ বাক্সে Tick দিন।');
-        }
+        if (!licenseKey) return showError('Please enter your old license key.');
+        if (!currentHwid) return showError('This computer has not been detected. Open this page from the PC Transfer option inside AlbumStudio PRO on your new computer.');
+        if (!document.getElementById('confirmTransfer').checked) return showError('Please confirm that you want to move the license to this computer.');
 
         button.disabled = true;
-        button.textContent = 'VERIFYING & TRANSFERRING...';
+        button.textContent = 'VERIFYING AND TRANSFERRING...';
+
         try {
           const body = new URLSearchParams({
             action: 'transfer',
             license_key: licenseKey,
-            hwid: hwid
+            hwid: currentHwid
           });
+
           const response = await fetch(endpoint, {
             method: 'POST',
             mode: 'cors',
@@ -142,28 +209,34 @@
             headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
             body: body.toString()
           });
+
           let data;
           try {
             data = await response.json();
           } catch (_) {
-            throw new Error('সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি। কিছু পরিবর্তন করা হয়েছে কি না নিশ্চিত না হয়ে আবার Submit করবেন না; Support-এ যোগাযোগ করুন।');
+            throw new Error('The server returned an unreadable response. Do not submit again until you have confirmed whether the transfer succeeded. Please contact support.');
           }
 
           if (!response.ok || data.status !== 'success' || !data.new_key) {
-            throw new Error(data.message || 'License Transfer করা যায়নি।');
+            const serverMessage = (data && typeof data.message === 'string' && data.message.trim())
+              ? data.message.trim()
+              : 'The license transfer could not be completed. Please contact AlbumStudio PRO support.';
+            throw new Error(serverMessage);
           }
 
           statusBox.className = 'success';
-          statusBox.textContent = data.message + ' আগের Expiry Date: ' + data.expiry_date +
-            (data.remaining_days === null ? ' (Lifetime)' : ' · বাকি প্রায় ' + data.remaining_days + ' দিন।');
+          statusBox.style.display = 'block';
+          const expiry = data.expiry_date === 'LIFETIME' ? 'Lifetime license' : ('Expiry date: ' + data.expiry_date);
+          const remaining = data.remaining_days === null ? '' : (' · Approximately ' + data.remaining_days + ' day(s) remaining');
+          statusBox.textContent = 'Transfer completed successfully. Your old key has been retired. ' + expiry + remaining + '.';
           newKeyText.textContent = data.new_key;
           newKeyBox.style.display = 'block';
           button.textContent = 'TRANSFER COMPLETED';
-          form.querySelectorAll('input').forEach((el) => { if (el.type !== 'checkbox') el.disabled = true; });
+          keyInput.disabled = true;
           document.getElementById('confirmTransfer').disabled = true;
           copyBtn.focus();
         } catch (error) {
-          showError(error && error.message ? error.message : 'Network error. ইন্টারনেট সংযোগ পরীক্ষা করে Support-এ যোগাযোগ করুন।');
+          showError(error && error.message ? error.message : 'A network error occurred. Check your internet connection and contact support if the problem continues.');
           button.disabled = false;
           button.textContent = 'TRANSFER LICENSE SECURELY';
         }
